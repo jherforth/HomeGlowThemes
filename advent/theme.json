@@ -1,0 +1,265 @@
+{
+  "manifestVersion": 10,
+  "id": "advent",
+  "version": "1.0.0",
+  "author": "HomeGlow",
+  "name": "Advent",
+  "description": "The weeks of waiting before Christmas: a wreath of three violet candles and one rose flickering at the foot of the screen, distant firs, gentle snow, twinkling stars and now and then a golden star. Candlelit parchment by day, deep violet night after dark.",
+  "extends": "classic",
+  "modes": ["light", "dark"],
+  "variety": "load",
+  "colors": {
+    "primary": "#f7f1e6",
+    "secondary": "#b07d1a",
+    "accent": "#6d3fa8"
+  },
+  "tokens": {
+    "all": {
+      "--hg-font-body": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif",
+      "--hg-font-heading": "Georgia, 'Times New Roman', serif",
+      "--hg-heading-transform": "none",
+      "--hg-heading-letter-spacing": "0.2px",
+      "--hg-radius-sm": "8px",
+      "--hg-radius-md": "14px",
+      "--hg-radius-lg": "20px",
+      "--hg-frame-radius": "16px",
+      "--hg-frame-decoration-width": "1px",
+      "--hg-frame-decoration-style": "solid",
+      "--success": "#2f7a4a",
+      "--warning": "#c07f12",
+      "--hg-error": "#b4233c",
+      "--hg-error-hover": "#981d33",
+      "--hg-error-surface": "rgba(180, 35, 60, 0.12)",
+      "--hg-meter-thickness": "4px",
+      "--hg-meter-cap": "round",
+      "--hg-meter-fill": "var(--accent)",
+      "--hg-button-radius": "999px",
+      "--hg-button-weight": "600"
+    },
+    "light": {
+      "--primary": "#f7f1e6",
+      "--secondary": "#b07d1a",
+      "--accent": "#6d3fa8",
+      "--accent-rgb": "109, 63, 168",
+      "--background": "#f7f1e6",
+      "--hg-page-image": "radial-gradient(45% 35% at 85% 100%, rgba(240, 199, 94, 0.22), transparent 70%), linear-gradient(180deg, #fbf6ee 0%, #f5edf0 55%, #ece3f1 100%)",
+      "--surface": "#fffcf7",
+      "--card-bg": "rgba(255, 252, 247, 0.9)",
+      "--hg-frame-bg": "rgba(255, 252, 247, 0.9)",
+      "--text": "#2a1e3a",
+      "--text-secondary": "#6a5a7e",
+      "--border": "#e4d8e6",
+      "--card-border": "#e6dbe3",
+      "--hg-hover": "rgba(109, 63, 168, 0.1)",
+      "--hg-frame-decoration-color": "rgba(201, 150, 42, 0.6) rgba(201, 150, 42, 0.25) rgba(42, 30, 58, 0.12) rgba(201, 150, 42, 0.25)",
+      "--hg-frame-shadow": "inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 10px 30px rgba(70, 40, 100, 0.14)",
+      "--hg-frame-shadow-hover": "inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 14px 38px rgba(70, 40, 100, 0.2), 0 0 26px rgba(212, 166, 72, 0.25)",
+      "--shadow": "0 6px 20px rgba(70, 40, 100, 0.12)",
+      "--hg-frame-image": "linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 45%)",
+      "--hg-frame-overlay": "linear-gradient(120deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.04) 30%, rgba(255, 255, 255, 0) 45%)",
+      "--hg-meter-track": "rgba(42, 30, 58, 0.12)",
+      "--bottom-bar-bg": "rgba(255, 252, 247, 0.86)",
+      "--dock-bg": "rgba(255, 252, 247, 0.86)",
+      "--dock-border": "rgba(255, 255, 255, 0.9)",
+      "--dock-separator": "rgba(42, 30, 58, 0.12)",
+      "--dock-icon": "#5a4a6e",
+      "--dock-active-bg": "#6d3fa8",
+      "--dock-active-border": "#e8cf8f",
+      "--dock-active-icon": "#ffffff",
+      "--hg-button-bg": "linear-gradient(135deg, #7b4bb8, #5a2f91)",
+      "--hg-button-text": "#ffffff",
+      "--hg-button-quiet-border": "#c3a8e0"
+    },
+    "dark": {
+      "--primary": "#f3ecf8",
+      "--secondary": "#b48cf0",
+      "--accent": "#e8bd5f",
+      "--accent-rgb": "232, 189, 95",
+      "--background": "#120c22",
+      "--hg-page-image": "radial-gradient(70% 50% at 50% 0%, rgba(92, 54, 156, 0.35), transparent 70%), radial-gradient(45% 35% at 85% 100%, rgba(255, 190, 90, 0.16), transparent 70%), linear-gradient(180deg, #1a1230 0%, #130d25 55%, #0e0a1c 100%)",
+      "--surface": "#1e1636",
+      "--card-bg": "rgba(30, 22, 54, 0.86)",
+      "--hg-frame-bg": "rgba(30, 22, 54, 0.86)",
+      "--text": "#f3ecf8",
+      "--text-secondary": "#bfb0d6",
+      "--border": "#3a2d5a",
+      "--card-border": "#3a2d5a",
+      "--hg-hover": "rgba(232, 189, 95, 0.14)",
+      "--hg-frame-decoration-color": "rgba(232, 189, 95, 0.32) rgba(255, 255, 255, 0.07) rgba(0, 0, 0, 0.3) rgba(255, 255, 255, 0.07)",
+      "--hg-frame-shadow": "inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 32px rgba(0, 0, 0, 0.4)",
+      "--hg-frame-shadow-hover": "inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 32px rgba(0, 0, 0, 0.4), 0 0 28px rgba(232, 189, 95, 0.22)",
+      "--shadow": "0 6px 20px rgba(0, 0, 0, 0.35)",
+      "--hg-frame-image": "linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 45%)",
+      "--hg-frame-overlay": "linear-gradient(120deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.01) 30%, rgba(255, 255, 255, 0) 45%)",
+      "--hg-meter-track": "rgba(243, 236, 248, 0.16)",
+      "--bottom-bar-bg": "rgba(18, 12, 34, 0.86)",
+      "--dock-bg": "rgba(18, 12, 34, 0.86)",
+      "--dock-border": "rgba(232, 189, 95, 0.25)",
+      "--dock-separator": "rgba(243, 236, 248, 0.16)",
+      "--dock-icon": "#d8cce8",
+      "--dock-active-bg": "#e8bd5f",
+      "--dock-active-border": "#f6dca0",
+      "--dock-active-icon": "#1a1230",
+      "--hg-button-bg": "linear-gradient(135deg, #f3d084, #e0a83e)",
+      "--hg-button-text": "#1a1230",
+      "--hg-button-quiet-border": "#7a6340"
+    }
+  },
+  "mui": {
+    "fontFamily": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif",
+    "headingFontFamily": "Georgia, 'Times New Roman', serif",
+    "radius": 12,
+    "pillButtons": true
+  },
+  "muiModes": {
+    "light": {
+      "primary": "#6d3fa8",
+      "secondary": "#b07d1a",
+      "error": "#b4233c",
+      "background": "#f7f1e6",
+      "paper": "#fffcf7",
+      "text": "#2a1e3a",
+      "textSecondary": "#6a5a7e",
+      "divider": "#e4d8e6"
+    },
+    "dark": {
+      "primary": "#e8bd5f",
+      "secondary": "#b48cf0",
+      "error": "#ef6b80",
+      "background": "#120c22",
+      "paper": "#1e1636",
+      "text": "#f3ecf8",
+      "textSecondary": "#bfb0d6",
+      "divider": "#3a2d5a"
+    }
+  },
+  "ambience": [
+    {
+      "layer": "blobs",
+      "modes": ["light"],
+      "colors": ["#dcc9f0", "#f3d9e6", "#f6e2b3", "#d3e3d5", "#e6dcf3"],
+      "count": [4, 6],
+      "size": [40, 85],
+      "seconds": [40, 80],
+      "opacity": 0.6
+    },
+    {
+      "layer": "blobs",
+      "modes": ["dark"],
+      "colors": ["#3b2470", "#4a2a6e", "#1f2f5a", { "color": "#5a3a1e", "weight": 0.6 }],
+      "count": [4, 6],
+      "size": [40, 85],
+      "seconds": [40, 80],
+      "opacity": 0.5
+    },
+    {
+      "layer": "dots",
+      "modes": ["dark"],
+      "count": [180, 260],
+      "colors": ["#ffffff", "#fff4d6", "#e6dcff", "#ffe3b0"],
+      "size": [0.4, 2.2],
+      "opacity": [0.3, 1]
+    },
+    {
+      "layer": "particles",
+      "src": { "light": "assets/star-day.svg", "dark": "assets/star-night.svg" },
+      "motion": "twinkle",
+      "count": [12, 20],
+      "size": [8, 18],
+      "seconds": [2.5, 6],
+      "span": [0, 100]
+    },
+    {
+      "layer": "flyby",
+      "pictures": [
+        { "src": { "light": "assets/comet-day.svg", "dark": "assets/comet-night.svg" }, "aspect": 4 }
+      ],
+      "height": [3.5, 5],
+      "every": [80, 200],
+      "seconds": [16, 26],
+      "span": [6, 28],
+      "path": "arc",
+      "bend": [6, 14],
+      "opacity": 0.95
+    },
+    {
+      "layer": "particles",
+      "modes": ["dark"],
+      "colors": ["#ffffff", "#eef0ff"],
+      "motion": "fall",
+      "count": [24, 32],
+      "size": [2, 5],
+      "seconds": [16, 30],
+      "drift": 50,
+      "swing": [10, 30],
+      "swingSeconds": [4, 8],
+      "span": [0, 100],
+      "opacity": 0.75
+    },
+    {
+      "layer": "particles",
+      "src": { "light": "assets/snowflake-day.svg", "dark": "assets/snowflake-night.svg" },
+      "motion": "fall",
+      "count": [6, 10],
+      "size": [10, 18],
+      "seconds": [20, 34],
+      "drift": 40,
+      "swing": [16, 40],
+      "swingSeconds": [4, 8],
+      "blur": [0, 0.6],
+      "span": [0, 100],
+      "opacity": 0.85
+    },
+    {
+      "layer": "sprites",
+      "pictures": [
+        { "src": "assets/fir.svg", "aspect": 0.5 },
+        { "src": "assets/spruce.svg", "aspect": 0.55 }
+      ],
+      "count": [9, 14],
+      "height": [5, 13],
+      "span": [0, 100],
+      "base": "0px",
+      "clumps": [3, 5],
+      "clumpWidth": [8, 16],
+      "motion": "none",
+      "flip": true,
+      "tint": {
+        "light": ["#a9bfae", "#93ae9c", "#bccbbd"],
+        "dark": ["#3a2f63", "#2f3d64", "#284a4c"]
+      },
+      "opacity": 0.85
+    },
+    {
+      "layer": "sprites",
+      "src": "assets/wreath.svg",
+      "aspect": 1.33,
+      "height": 20,
+      "count": 1,
+      "span": [78, 86],
+      "base": "0px",
+      "motion": "none",
+      "opacity": 1
+    }
+  ],
+  "confetti": {
+    "colors": {
+      "light": ["#6d3fa8", "#d97aa6", "#c9962a", "#2f7a4a", "#ffffff"],
+      "dark": ["#b48cf0", "#f0a3c6", "#f3d084", "#6fbf8a", "#ffffff"]
+    },
+    "shapes": ["square", "circle", "streamer"],
+    "pictures": [
+      { "src": { "light": "assets/star-day.svg", "dark": "assets/star-night.svg" }, "aspect": 1, "height": 18 }
+    ],
+    "mix": 0.3,
+    "cast": {
+      "pictures": [
+        { "src": { "light": "assets/comet-day.svg", "dark": "assets/comet-night.svg" }, "aspect": 4 }
+      ],
+      "count": [3, 5],
+      "height": [4, 6],
+      "path": "arc",
+      "seconds": [4, 7]
+    }
+  }
+}
