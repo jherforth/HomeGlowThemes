@@ -1,0 +1,303 @@
+{
+  "manifestVersion": 10,
+  "id": "easter-egg-hunt",
+  "version": "1.0.0",
+  "author": "HomeGlow",
+  "name": "Easter Egg Hunt",
+  "description": "The Easter Bunny with his basket, chicks hatching, an egg tree and painted eggs hidden all over the meadow. Bunnies hop in the grass, butterflies and an egg balloon drift by, and bunny ears peek over every card. A sunny day, or a twilight hunt with glowing eggs and fireflies.",
+  "extends": "classic",
+  "modes": ["light", "dark"],
+  "variety": "load",
+  "colors": {
+    "primary": "#f4fbff",
+    "secondary": "#4fb06a",
+    "accent": "#e0457b"
+  },
+  "tokens": {
+    "all": {
+      "--hg-font-body": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif",
+      "--hg-font-heading": "'Arial Rounded MT Bold', 'Nunito', 'Trebuchet MS', 'Segoe UI', sans-serif",
+      "--hg-heading-transform": "none",
+      "--hg-heading-letter-spacing": "0.2px",
+      "--hg-radius-sm": "10px",
+      "--hg-radius-md": "18px",
+      "--hg-radius-lg": "24px",
+      "--hg-frame-radius": "20px",
+      "--hg-frame-decoration-width": "2px",
+      "--hg-frame-decoration-style": "dashed",
+      "--hg-frame-inset": "14px 8px 8px",
+      "--success": "#3a9a5a",
+      "--warning": "#d08a12",
+      "--hg-error": "#c8324a",
+      "--hg-error-hover": "#a82a3e",
+      "--hg-error-surface": "rgba(200, 50, 74, 0.12)",
+      "--hg-meter-thickness": "8px",
+      "--hg-meter-cap": "round",
+      "--hg-meter-fill": "var(--accent)",
+      "--hg-button-radius": "999px",
+      "--hg-button-weight": "700"
+    },
+    "light": {
+      "--primary": "#f4fbff",
+      "--secondary": "#4fb06a",
+      "--accent": "#e0457b",
+      "--accent-rgb": "224, 69, 123",
+      "--background": "#eaf7ff",
+      "--hg-page-image": "radial-gradient(38% 36% at 12% 12%, rgba(255, 236, 150, 0.5), transparent 70%), linear-gradient(180deg, #bfe6ff 0%, #def3ff 50%, #fff6e6 100%)",
+      "--surface": "#ffffff",
+      "--card-bg": "rgba(255, 255, 255, 0.92)",
+      "--hg-frame-bg": "rgba(255, 255, 255, 0.92)",
+      "--text": "#2d2a4a",
+      "--text-secondary": "#655f80",
+      "--border": "#e4def2",
+      "--card-border": "#e4def2",
+      "--hg-hover": "rgba(224, 69, 123, 0.08)",
+      "--hg-frame-decoration-color": "rgba(160, 120, 220, 0.6)",
+      "--hg-frame-shadow": "inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 10px 28px rgba(90, 80, 160, 0.14)",
+      "--hg-frame-shadow-hover": "inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 14px 36px rgba(90, 80, 160, 0.2), 0 0 24px rgba(255, 143, 177, 0.3)",
+      "--shadow": "0 6px 20px rgba(90, 80, 160, 0.12)",
+      "--hg-frame-image": "linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 45%)",
+      "--hg-meter-track": "rgba(45, 42, 74, 0.1)",
+      "--bottom-bar-bg": "rgba(255, 255, 255, 0.9)",
+      "--dock-bg": "rgba(255, 255, 255, 0.9)",
+      "--dock-border": "rgba(160, 120, 220, 0.45)",
+      "--dock-separator": "rgba(45, 42, 74, 0.12)",
+      "--dock-icon": "#5b5478",
+      "--dock-active-bg": "#e0457b",
+      "--dock-active-border": "#ffd166",
+      "--dock-active-icon": "#ffffff",
+      "--hg-button-bg": "linear-gradient(135deg, #ff6f9f, #e0457b)",
+      "--hg-button-text": "#ffffff",
+      "--hg-button-quiet-border": "#f2a6c0"
+    },
+    "dark": {
+      "--primary": "#fbf7ff",
+      "--secondary": "#7ee0a0",
+      "--accent": "#ffd166",
+      "--accent-rgb": "255, 209, 102",
+      "--background": "#1d1640",
+      "--hg-page-image": "radial-gradient(34% 34% at 14% 14%, rgba(255, 246, 208, 0.14), transparent 70%), linear-gradient(180deg, #1d1640 0%, #2d2260 55%, #4a3478 100%)",
+      "--surface": "#2a2158",
+      "--card-bg": "rgba(36, 28, 72, 0.86)",
+      "--hg-frame-bg": "rgba(36, 28, 72, 0.86)",
+      "--text": "#fbf7ff",
+      "--text-secondary": "#c9c0e0",
+      "--border": "#3e3478",
+      "--card-border": "#3e3478",
+      "--hg-hover": "rgba(255, 209, 102, 0.14)",
+      "--hg-frame-decoration-color": "rgba(255, 209, 102, 0.5)",
+      "--hg-frame-shadow": "inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 32px rgba(0, 0, 0, 0.4)",
+      "--hg-frame-shadow-hover": "inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 32px rgba(0, 0, 0, 0.4), 0 0 26px rgba(255, 209, 102, 0.22)",
+      "--shadow": "0 6px 20px rgba(0, 0, 0, 0.3)",
+      "--hg-frame-image": "linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 45%)",
+      "--hg-meter-track": "rgba(251, 247, 255, 0.16)",
+      "--bottom-bar-bg": "rgba(29, 22, 64, 0.9)",
+      "--dock-bg": "rgba(29, 22, 64, 0.9)",
+      "--dock-border": "rgba(255, 209, 102, 0.35)",
+      "--dock-separator": "rgba(251, 247, 255, 0.16)",
+      "--dock-icon": "#d9d0f0",
+      "--dock-active-bg": "#ffd166",
+      "--dock-active-border": "#ffe9a8",
+      "--dock-active-icon": "#1d1640",
+      "--hg-button-bg": "linear-gradient(135deg, #ffe08a, #ffc23d)",
+      "--hg-button-text": "#1d1640",
+      "--hg-button-quiet-border": "#8a7a40"
+    }
+  },
+  "mui": {
+    "fontFamily": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif",
+    "headingFontFamily": "'Arial Rounded MT Bold', 'Nunito', 'Trebuchet MS', 'Segoe UI', sans-serif",
+    "radius": 18,
+    "pillButtons": true
+  },
+  "muiModes": {
+    "light": {
+      "primary": "#e0457b",
+      "secondary": "#4fb06a",
+      "error": "#c8324a",
+      "background": "#eaf7ff",
+      "paper": "#ffffff",
+      "text": "#2d2a4a",
+      "textSecondary": "#655f80",
+      "divider": "#e4def2"
+    },
+    "dark": {
+      "primary": "#ffd166",
+      "secondary": "#7ee0a0",
+      "error": "#ff7a90",
+      "background": "#1d1640",
+      "paper": "#2a2158",
+      "text": "#fbf7ff",
+      "textSecondary": "#c9c0e0",
+      "divider": "#3e3478"
+    }
+  },
+  "ornaments": [
+    {
+      "src": "assets/ears.svg",
+      "anchor": "top-right",
+      "size": "32px",
+      "aspect": 1.67
+    }
+  ],
+  "ambience": [
+    {
+      "layer": "blobs",
+      "modes": ["light"],
+      "colors": ["#ffe0ea", "#e0f4d8", "#fff1c2", "#e8e0ff"],
+      "count": [4, 6],
+      "size": [40, 85],
+      "seconds": [45, 90],
+      "opacity": 0.5
+    },
+    {
+      "layer": "blobs",
+      "modes": ["dark"],
+      "colors": ["#3a2a78", "#4a3488", "#2a3a6a", { "color": "#6a3a6a", "weight": 0.5 }],
+      "count": [4, 6],
+      "size": [40, 85],
+      "seconds": [45, 90],
+      "opacity": 0.45
+    },
+    {
+      "layer": "dots",
+      "modes": ["dark"],
+      "count": [120, 180],
+      "colors": ["#ffffff", "#fff4d6", "#e8e0ff"],
+      "size": [0.4, 2],
+      "opacity": [0.3, 1]
+    },
+    {
+      "layer": "sprites",
+      "modes": ["light"],
+      "src": "assets/sun.svg",
+      "aspect": 1,
+      "height": 14,
+      "count": 1,
+      "span": [7, 13],
+      "lift": [62, 70],
+      "motion": "pulse",
+      "seconds": [5, 8],
+      "opacity": 1
+    },
+    {
+      "layer": "sprites",
+      "modes": ["dark"],
+      "src": "assets/moon.svg",
+      "aspect": 1,
+      "height": 14,
+      "count": 1,
+      "span": [8, 14],
+      "lift": [62, 70],
+      "motion": "none",
+      "opacity": 1
+    },
+    {
+      "layer": "flyby",
+      "modes": ["light"],
+      "pictures": [{ "src": "assets/cloud.svg", "aspect": 2 }],
+      "height": [6, 10],
+      "every": [20, 60],
+      "seconds": [90, 160],
+      "span": [4, 30],
+      "path": "line",
+      "count": 2,
+      "opacity": 0.95
+    },
+    {
+      "layer": "flyby",
+      "pictures": [{ "src": "assets/balloon.svg", "aspect": 0.74 }],
+      "height": [9, 13],
+      "every": [80, 200],
+      "seconds": [40, 70],
+      "span": [10, 35],
+      "path": "wander",
+      "wander": [4, 10],
+      "opacity": 1
+    },
+    {
+      "layer": "flyby",
+      "modes": ["light"],
+      "pictures": [
+        { "src": "assets/butterfly-pink.svg", "aspect": 1.25 },
+        { "src": "assets/butterfly-blue.svg", "aspect": 1.25 }
+      ],
+      "height": [3, 4.5],
+      "every": [30, 90],
+      "seconds": [14, 24],
+      "span": [30, 65],
+      "path": "wander",
+      "wander": [4, 12],
+      "opacity": 1
+    },
+    {
+      "layer": "particles",
+      "modes": ["dark"],
+      "colors": ["#fff59a", "#d9ff8a", "#ffe680"],
+      "motion": "twinkle",
+      "count": [16, 26],
+      "size": [2, 4],
+      "seconds": [2, 5],
+      "span": [0, 100],
+      "opacity": 0.9
+    },
+    {
+      "layer": "image",
+      "src": { "light": "assets/scene-day.svg", "dark": "assets/scene-night.svg" },
+      "anchor": "bottom",
+      "height": "40vh"
+    },
+    {
+      "layer": "sprites",
+      "src": { "light": "assets/group-day.svg", "dark": "assets/group-night.svg" },
+      "aspect": 2.93,
+      "height": 20,
+      "count": 1,
+      "span": [68, 72],
+      "base": "8vh",
+      "motion": "none",
+      "opacity": 1
+    },
+    {
+      "layer": "sprites",
+      "pictures": [
+        { "src": "assets/bunny.svg", "aspect": 1.04 },
+        { "src": "assets/bunny-brown.svg", "aspect": 1.04 }
+      ],
+      "count": [2, 3],
+      "height": [5, 7],
+      "span": [4, 24],
+      "base": "2vh",
+      "motion": "bob",
+      "distance": [10, 22],
+      "seconds": [1.4, 2.4],
+      "flip": true,
+      "opacity": 1
+    }
+  ],
+  "confetti": {
+    "colors": {
+      "light": ["#ff8fb1", "#7cc8ff", "#ffd166", "#9be38a", "#c4a2ff"],
+      "dark": ["#ffa6c4", "#9ad6ff", "#ffe08a", "#b4f0a2", "#d6c0ff"]
+    },
+    "shapes": ["circle", "square", "streamer"],
+    "pictures": [
+      { "src": "assets/egg-1.svg", "aspect": 0.77, "height": 20 },
+      { "src": "assets/egg-2.svg", "aspect": 0.77, "height": 20 },
+      { "src": "assets/egg-3.svg", "aspect": 0.77, "height": 20 }
+    ],
+    "mix": 0.3,
+    "cast": {
+      "pictures": [
+        { "src": "assets/egg-1.svg", "aspect": 0.77 },
+        { "src": "assets/egg-4.svg", "aspect": 0.77 },
+        { "src": "assets/chick.svg", "aspect": 0.94 }
+      ],
+      "count": [3, 5],
+      "height": [6, 9],
+      "path": "arc",
+      "spin": [180, 540],
+      "seconds": [5, 8]
+    }
+  }
+}
