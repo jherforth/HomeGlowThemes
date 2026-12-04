@@ -13,116 +13,14 @@
 import { writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { BOY, CAMEL, DONKEY, JOSEPH, KNEELER, MARY, OX, SHEPHERD, f, figure, outline, sheep } from './figures.mjs';
 
 const ASSETS = join(dirname(fileURLToPath(import.meta.url)), '..', 'assets');
 const save = (name, svg) => writeFileSync(join(ASSETS, name), `${svg}\n`);
 
-const f = (n) => Math.round(n * 10) / 10;
 let seed = 1;
 const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 const between = (a, b) => a + rnd() * (b - a);
-
-// A smooth outline through points; [x, y, 's'] marks a sharp corner.
-function outline(pts, closed = true) {
-  const n = pts.length;
-  const P = (i) => pts[closed ? (i + n) % n : Math.max(0, Math.min(n - 1, i))];
-  let d = `M${f(pts[0][0])} ${f(pts[0][1])}`;
-  for (let i = 0; i < (closed ? n : n - 1); i += 1) {
-    const p0 = P(i - 1), p1 = P(i), p2 = P(i + 1), p3 = P(i + 2);
-    const c1 = p1[2] === 's' ? p1 : [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
-    const c2 = p2[2] === 's' ? p2 : [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
-    d += `C${f(c1[0])} ${f(c1[1])} ${f(c2[0])} ${f(c2[1])} ${f(p2[0])} ${f(p2[1])}`;
-  }
-  return closed ? `${d}Z` : d;
-}
-const at = (x, y, s = 1, flip = false) => `translate(${f(x)} ${f(y)}) scale(${flip ? -s : s} ${s})`;
-
-// ---------------------------------------------------------------- figures
-// Local coordinates: feet on y = 0, up is negative.
-
-// Mary, kneeling, facing right, veiled, hands together.
-const MARY = [
-  [46, 0, 's'], [-50, 0, 's'], [-52, -14], [-46, -44], [-38, -72], [-32, -92], [-26, -110], [-14, -122],
-  [2, -125], [13, -118], [16, -110, 's'], [18, -106], [22, -99, 's'], [19, -96], [20, -92], [16, -88],
-  [12, -86], [17, -82, 's'], [23, -79], [33, -93, 's'], [35, -87], [29, -68], [27, -54], [42, -40],
-  [50, -18], [50, -6],
-];
-const MARY_HEAD = [4, -108];
-
-// Joseph, standing, facing left, headcloth and beard, a hand on his staff.
-const JOSEPH = [
-  [-32, 0, 's'], [36, 0, 's'], [34, -30], [30, -80], [28, -125], [26, -148], [22, -158], [22, -172],
-  [14, -186], [0, -192], [-12, -187], [-15, -180, 's'], [-16, -175], [-22, -169, 's'], [-17, -166],
-  [-18, -160], [-20, -152], [-15, -143], [-18, -138], [-32, -128], [-42, -124, 's'], [-42, -116],
-  [-30, -112], [-24, -100], [-26, -60], [-30, -20],
-];
-const JOSEPH_HEAD = [-2, -176];
-const STAFF = 'M-44 4 C-45 -80 -43 -150 -47 -212';
-
-// A shepherd, standing, facing left, face turned up to the star.
-const SHEPHERD = [
-  [-28, 0, 's'], [30, 0, 's'], [27, -50], [25, -100], [23, -130], [19, -146], [21, -153], [17, -167],
-  [7, -177], [-5, -178], [-13, -172, 's'], [-18, -170], [-23, -165, 's'], [-19, -161], [-18, -154],
-  [-14, -147], [-20, -139], [-34, -126], [-40, -120, 's'], [-36, -113], [-24, -110], [-20, -90],
-  [-24, -40], [-26, -14],
-];
-const CROOK = 'M-40 4 L-40 -196 C-40 -222 -66 -224 -67 -204 C-67 -197 -62 -194 -58 -196';
-
-// A shepherd kneeling in wonder, facing left.
-const KNEELER = [
-  [-46, 0, 's'], [46, 0, 's'], [48, -14], [40, -40], [32, -72], [27, -96], [23, -110], [12, -121],
-  [-2, -123], [-11, -117], [-14, -110, 's'], [-19, -104, 's'], [-16, -101], [-16, -92], [-12, -87],
-  [-16, -84], [-28, -97, 's'], [-31, -91], [-24, -74], [-28, -55], [-42, -40], [-50, -18], [-50, -6],
-];
-
-// A shepherd boy, facing left, pointing up at the star.
-const BOY = [
-  [-22, 0, 's'], [24, 0, 's'], [21, -40], [19, -80], [17, -100], [14, -110], [14, -119], [8, -129],
-  [-2, -131], [-10, -125], [-12, -117, 's'], [-17, -111, 's'], [-12, -108], [-12, -102], [-8, -99],
-  [-12, -97], [-22, -112], [-33, -133], [-40, -148, 's'], [-34, -147], [-25, -128], [-14, -110],
-  [-12, -92], [-16, -60], [-20, -20],
-];
-
-// The ox, lying down, facing right, horns up.
-const OX = [
-  [-64, 0, 's'], [58, 0, 's'], [62, -12], [68, -24], [84, -28], [92, -36], [88, -46], [78, -56],
-  [74, -62], [82, -78, 's'], [70, -68], [62, -66], [56, -72, 's'], [52, -64], [40, -60], [10, -62],
-  [-30, -60], [-58, -50], [-68, -30],
-];
-
-// The donkey, standing, facing left, long ears.
-const DONKEY = [
-  [-46, 0, 's'], [-38, 0, 's'], [-36, -40], [-10, -46], [30, -46], [34, -30], [32, 0, 's'], [40, 0, 's'],
-  [44, -30], [52, -56], [50, -76], [-20, -82], [-46, -100], [-54, -110], [-50, -136, 's'], [-58, -114],
-  [-62, -134, 's'], [-64, -112], [-72, -104], [-86, -86], [-82, -78, 's'], [-66, -80], [-50, -74],
-  [-44, -58], [-44, -30],
-];
-
-// A camel with a crowned rider, facing left: one of the Magi.
-const CAMEL = [
-  [-36, 0, 's'], [-30, 0, 's'], [-28, -38], [-10, -44], [18, -44], [24, -36], [24, 0, 's'], [30, 0, 's'],
-  [34, -40], [36, -56], [26, -66], [16, -78], [14, -92], [12, -100], [10, -108], [8, -118, 's'],
-  [4, -112, 's'], [2, -120, 's'], [-2, -112, 's'], [-4, -118, 's'], [-6, -108], [-8, -102], [-8, -94],
-  [-18, -86], [-20, -82, 's'], [-10, -80], [-14, -74], [-26, -66], [-42, -76], [-52, -88],
-  [-50, -95, 's'], [-57, -90], [-70, -84], [-70, -78, 's'], [-56, -76], [-40, -60], [-36, -46],
-  [-38, -30],
-];
-
-const figure = (pts, x, y, color, s = 1, flip = false) => `<path transform="${at(x, y, s, flip)}" d="${outline(pts)}" fill="${color}"/>`;
-
-function sheep(x, y, s, flip, grazing, color) {
-  let g = `<g transform="${at(x, y, s, flip)}" fill="${color}">`;
-  g += '<ellipse cx="0" cy="-26" rx="28" ry="14"/>';
-  for (let k = 0; k <= 10; k += 1) {
-    const a = Math.PI + (k * Math.PI) / 10;
-    g += `<circle cx="${f(27 * Math.cos(a))}" cy="${f(-26 + 13 * Math.sin(a))}" r="${f(between(6.5, 8.5))}"/>`;
-  }
-  for (const lx of [-19, -10, 9, 18]) g += `<rect x="${lx}" y="-16" width="4" height="16" rx="1.5"/>`;
-  g += grazing
-    ? '<ellipse cx="31" cy="-12" rx="9" ry="6" transform="rotate(50 31 -12)"/><ellipse cx="27" cy="-22" rx="5" ry="2" transform="rotate(20 27 -22)"/>'
-    : '<ellipse cx="33" cy="-33" rx="9.5" ry="6" transform="rotate(18 33 -33)"/><ellipse cx="27" cy="-37" rx="5.5" ry="2.2" transform="rotate(-25 27 -37)"/>';
-  return `${g}</g>`;
-}
 
 // A date palm: a curved, tapering trunk and drooping fronds with leaflets.
 function palm(x, y, h, lean, color) {
@@ -196,8 +94,8 @@ function stable(c) {
   s += `<path d="M${L - 4} ${top} L${cx} 152 L${R + 4} ${top} Z" fill="${c.figure}"/>`;
   s += `<circle cx="${cx}" cy="198" r="13" fill="#f9cf6e"/><path d="M${cx - 13} 198H${cx + 13}M${cx} 185V211" stroke="${c.figure}" stroke-width="2.5"/>`;
   // The ox and the donkey, warm shadows in the lamplight.
-  s += figure(OX, 1112, floor, c.animal, 0.86, true);
-  s += figure(DONKEY, 1296, floor, c.animal, 0.9, true);
+  s += figure(OX, 1112, floor, { color: c.animal, cut: c.animalCut, scale: 0.86, flip: true });
+  s += figure(DONKEY, 1316, floor, { color: c.animal, cut: c.animalCut, scale: 0.9, flip: true });
   s += `<rect x="${R - 76}" y="410" width="54" height="30" rx="6" fill="${c.animal}"/>`;
   // Straw on the floor.
   let straw = '';
@@ -207,13 +105,13 @@ function stable(c) {
   }
   s += `<path d="${straw}" stroke="${c.straw}" stroke-width="1.5" opacity="0.8"/>`;
   // Halos, then Mary and Joseph.
-  s += `<circle cx="${1118 + MARY_HEAD[0]}" cy="${floor + MARY_HEAD[1]}" r="20" fill="none" stroke="${c.halo}" stroke-width="2.5" opacity="0.85"/>`;
-  s += `<circle cx="${1292 + JOSEPH_HEAD[0]}" cy="${floor + JOSEPH_HEAD[1]}" r="21" fill="none" stroke="${c.halo}" stroke-width="2.5" opacity="0.85"/>`;
-  s += figure(MARY, 1118, floor, c.figure);
-  s += `<g transform="${at(1292, floor)}"><path d="${STAFF}" stroke="${c.figure}" stroke-width="6" stroke-linecap="round" fill="none"/></g>`;
-  s += figure(JOSEPH, 1292, floor, c.figure);
+  s += `<circle cx="${1118 + MARY.head[0]}" cy="${floor + MARY.head[1]}" r="20" fill="none" stroke="${c.halo}" stroke-width="2.5" opacity="0.85"/>`;
+  s += `<circle cx="${1306 + JOSEPH.head[0]}" cy="${floor + JOSEPH.head[1]}" r="21" fill="none" stroke="${c.halo}" stroke-width="2.5" opacity="0.85"/>`;
+  s += figure(MARY, 1118, floor, { color: c.figure, cut: c.cutIn });
+  s += figure(JOSEPH, 1306, floor, { color: c.figure, cut: c.cutIn });
   // The manger, its straw catching the light, and the child.
   s += `<path d="M1150 398 L1250 398 L1238 420 L1162 420 Z" fill="${c.figure}"/>`;
+  s += `<path d="M1153 405H1247M1157 412H1243M1176 399V419M1224 399V419" stroke="${c.cutIn}" stroke-width="1.4" opacity="0.8"/>`;
   s += `<path d="M1160 416 L1182 ${floor} M1182 416 L1158 ${floor} M1218 416 L1242 ${floor} M1240 416 L1216 ${floor}" stroke="${c.figure}" stroke-width="5" stroke-linecap="round"/>`;
   let hay = '';
   for (let x = 1150; x <= 1250; x += 3) {
@@ -283,7 +181,7 @@ function scene(c) {
   s += land(hazeY, c.haze);
   s += land(farY, c.far) + bethlehem(c);
   s += palm(300, farY(300) + 4, 50, 0.1, c.far) + palm(612, farY(612) + 4, 42, -0.12, c.far) + palm(660, farY(660) + 4, 54, 0.08, c.far);
-  [1980, 2050, 2122].forEach((x, i) => { s += figure(CAMEL, x, farY(x) + 3, c.far, 0.44 - i * 0.02); });
+  [1980, 2050, 2122].forEach((x, i) => { s += figure(CAMEL, x, farY(x) + 3, { color: c.far, scale: 0.44 - i * 0.02 }); });
   s += land(midY, c.mid);
   s += palm(770, midY(770) + 6, 175, -0.14, c.mid) + palm(836, midY(836) + 6, 140, 0.1, c.mid);
   s += palm(1586, midY(1586) + 6, 185, 0.12, c.mid) + palm(1656, midY(1656) + 6, 128, -0.16, c.mid);
@@ -293,20 +191,19 @@ function scene(c) {
   s += tufts(nearY, c.near, 0, W);
   // The shepherds' field on the right, with their fire.
   s += campfire(2050, nearY(2050) + 4, c);
-  s += figure(SHEPHERD, 1780, nearY(1780) + 4, c.figure);
-  s += `<g transform="${at(1780, nearY(1780) + 4)}"><path d="${CROOK}" stroke="${c.figure}" stroke-width="5.5" stroke-linecap="round" fill="none"/></g>`;
-  s += figure(KNEELER, 1878, nearY(1878) + 4, c.figure);
-  s += figure(BOY, 1968, nearY(1968) + 4, c.figure);
+  const out = { color: c.figure, cut: c.cutOut };
+  s += figure(SHEPHERD, 1780, nearY(1780) + 4, out);
+  s += figure(KNEELER, 1878, nearY(1878) + 4, out);
+  s += figure(BOY, 1968, nearY(1968) + 4, out);
   for (const [x, sc, flip, graze] of [[1610, 0.9, true, true], [1690, 1, false, false], [1840, 0.7, true, false],
     [2130, 1.05, true, true], [2210, 0.95, false, false], [2290, 1.1, true, true], [2350, 0.65, true, false], [2030, 0.75, false, true]]) {
-    s += sheep(x, nearY(x) + 4, sc, flip, graze, c.figure);
+    s += sheep(x, nearY(x) + 4, { ...out, scale: sc, flip, grazing: graze, random: rnd });
   }
   // A shepherd and sheep on the left, watching from the other side.
-  s += figure(SHEPHERD, 520, nearY(520) + 4, c.figure, 0.92, true);
-  s += `<g transform="${at(520, nearY(520) + 4, 0.92, true)}"><path d="${CROOK}" stroke="${c.figure}" stroke-width="5.5" stroke-linecap="round" fill="none"/></g>`;
+  s += figure(SHEPHERD, 520, nearY(520) + 4, { ...out, scale: 0.92, flip: true });
   for (const [x, sc, flip, graze] of [[260, 1, false, true], [340, 0.7, false, false], [420, 1.05, true, false],
     [610, 0.95, false, true], [700, 0.8, false, false], [130, 0.9, true, true], [780, 1, false, true]]) {
-    s += sheep(x, nearY(x) + 4, sc, flip, graze, c.figure);
+    s += sheep(x, nearY(x) + 4, { ...out, scale: sc, flip, grazing: graze, random: rnd });
   }
   return `${s}</svg>`;
 }
@@ -315,11 +212,13 @@ const NIGHT = {
   glow: '#f3c76b', glowOpacity: 0.2, haze: '#33416e', far: '#26325c', mid: '#18223f', near: '#0d1429',
   figure: '#060a17', animal: '#5a3a1c', plank: '#6b3f16', straw: '#c98f3a', halo: '#ffd98a',
   window: '#ffd27a', windowOpacity: 0.95, spill: 0.32, fire: 0.38,
+  cutIn: '#a8692a', cutOut: '#222c4a', animalCut: '#8a5a2a',
 };
 const DAY = {
   glow: '#fff0c8', glowOpacity: 0.45, haze: '#d2bfd6', far: '#ab94bd', mid: '#7f689c', near: '#523f72',
   figure: '#2b1f43', animal: '#8c5a2e', plank: '#8a5424', straw: '#d29a45', halo: '#e2a93a',
   window: '#f2b445', windowOpacity: 0.9, spill: 0.26, fire: 0.3,
+  cutIn: '#b8763a', cutOut: '#54457a', animalCut: '#b07a44',
 };
 save('scene-night.svg', scene(NIGHT));
 save('scene-day.svg', scene(DAY));
