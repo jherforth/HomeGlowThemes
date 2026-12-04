@@ -1,10 +1,10 @@
 {
   "manifestVersion": 10,
   "id": "christmas-morning",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "HomeGlow",
   "name": "Christmas Morning",
-  "description": "Santa and Rudolph beside a twinkling tree heaped with presents, a snowman and a sled outside a cottage with lit windows, and snow falling. A snowy morning with a cardinal by day, a moonlit night before Christmas after dark, a bow on every card and presents tumbling out with the confetti.",
+  "description": "Santa by a twinkling tree heaped with presents, Rudolph hitched to a bus covered in flag stickers, a snowman and a sled by a cottage with lit windows, and falling snow. A snowy morning with a cardinal by day, a moonlit night after dark, a bow on every card and presents in the confetti.",
   "extends": "classic",
   "modes": ["light", "dark"],
   "variety": "load",
@@ -200,10 +200,10 @@
     {
       "layer": "sprites",
       "src": { "light": "assets/tree-day.svg", "dark": "assets/tree-night.svg" },
-      "aspect": 2.73,
-      "height": 22,
+      "aspect": 3.93,
+      "height": 20,
       "count": 1,
-      "span": [70, 74],
+      "span": [68, 72],
       "base": "8vh",
       "motion": "none",
       "opacity": 1

@@ -32,7 +32,7 @@ const rad = (id, stops, cx = 0.5, cy = 0.5, r = 0.5) => `<radialGradient id="${i
 // The tree with its gifts, Santa and Rudolph, in a 820 x 300 picture whose
 // bottom edge stands in the snow. Light comes from the upper left.
 
-export const GROUP = { width: 820, height: 300 };
+export const GROUP = { width: 1180, height: 300 };
 const TREE = { x: 170, top: 22, base: 262 };
 const TIERS = [[24, 96, 66], [70, 150, 100], [124, 206, 132], [178, 262, 158]];
 
@@ -244,6 +244,107 @@ function rudolph() {
   return s;
 }
 
+// ---------------------------------------------------------------- the bus
+// A retro split-window bus, two-tone, facing left behind Rudolph, who pulls
+// it in harness. We see its left side: the driver's side, where a row of
+// flag stickers from the countries Santa has been to sits under the windows.
+
+const BUS = 808; // the nose's x; the bus is 352 long.
+
+// Flag stickers, each drawn in a 20 x 13 box.
+const FLAGS = {
+  usa: () => {
+    let s = '<rect width="20" height="13" fill="#c8102e"/>';
+    for (const k of [1, 3, 5]) s += `<rect y="${f((k * 13) / 7)}" width="20" height="${f(13 / 7)}" fill="#fff"/>`;
+    s += '<rect width="9" height="7" fill="#1f3f8a"/>';
+    for (const [x, y] of [[2, 2], [4.5, 2], [7, 2], [3.2, 4], [5.8, 4], [2, 5.6], [4.5, 5.6], [7, 5.6]]) s += `<circle cx="${x}" cy="${y}" r="0.55" fill="#fff"/>`;
+    return s;
+  },
+  canada: () => '<rect width="20" height="13" fill="#fff"/><rect width="5" height="13" fill="#d52b1e"/><rect x="15" width="5" height="13" fill="#d52b1e"/>'
+    + '<path d="M10 2.4L11 4.4L12.6 3.9L12 6.4L13.5 6.1L12.7 7.6L10.4 8.6V10.6H9.6V8.6L7.3 7.6L6.5 6.1L8 6.4L7.4 3.9L9 4.4Z" fill="#d52b1e"/>',
+  mexico: () => '<rect width="6.7" height="13" fill="#006847"/><rect x="6.7" width="6.6" height="13" fill="#fff"/><rect x="13.3" width="6.7" height="13" fill="#ce1126"/><circle cx="10" cy="6.5" r="1.9" fill="#8a6a2a"/>',
+  uk: () => '<rect width="20" height="13" fill="#1f3f8a"/><path d="M0 0L20 13M20 0L0 13" stroke="#fff" stroke-width="2.6"/>'
+    + '<path d="M0 0L20 13M20 0L0 13" stroke="#c8102e" stroke-width="0.9"/><path d="M10 0V13M0 6.5H20" stroke="#fff" stroke-width="4.2"/><path d="M10 0V13M0 6.5H20" stroke="#c8102e" stroke-width="2.4"/>',
+  france: () => '<rect width="6.7" height="13" fill="#2a4fa0"/><rect x="6.7" width="6.6" height="13" fill="#fff"/><rect x="13.3" width="6.7" height="13" fill="#e1323c"/>',
+  germany: () => '<rect width="20" height="4.4" fill="#1d1a1f"/><rect y="4.3" width="20" height="4.4" fill="#dd0000"/><rect y="8.6" width="20" height="4.4" fill="#ffce00"/>',
+  japan: () => '<rect width="20" height="13" fill="#fff"/><circle cx="10" cy="6.5" r="3.8" fill="#bc002d"/>',
+  brazil: () => '<rect width="20" height="13" fill="#229e45"/><path d="M10 1.4L18.6 6.5L10 11.6L1.4 6.5Z" fill="#f8d21c"/><circle cx="10" cy="6.5" r="3.3" fill="#2a3f8a"/><path d="M6.9 5.8Q10 5 13.1 6.6" stroke="#fff" stroke-width="0.7" fill="none"/>',
+};
+
+function stickers() {
+  const order = ['usa', 'canada', 'mexico', 'uk', 'france', 'germany', 'japan', 'brazil'];
+  const tilt = [-4, 3, -2, 5, -5, 2, -3, 4];
+  let s = '<clipPath id="flagclip"><rect width="20" height="13" rx="1"/></clipPath>';
+  order.forEach((name, k) => {
+    const x = BUS + 46 + k * 39.4, y = 169 + (k % 2) * 1.5;
+    s += `<g transform="translate(${f(x)} ${f(y)}) rotate(${tilt[k]} 10 6.5)">`
+      + '<rect x="-1.8" y="-1.8" width="23.6" height="16.6" rx="2" fill="#000" opacity="0.18" transform="translate(0.8 1)"/>'
+      + '<rect x="-1.8" y="-1.8" width="23.6" height="16.6" rx="2" fill="#ffffff"/>'
+      + `<g clip-path="url(#flagclip)">${FLAGS[name]()}</g>`
+      + '<path d="M1 1.5L19 1.5" stroke="#fff" stroke-width="1.2" opacity="0.35"/></g>';
+  });
+  return s;
+}
+
+function bus() {
+  const X = BUS, wheels = [X + 64, X + 284];
+  const body = outline([[X + 8, 256, 's'], [X + 2, 236], [X, 200], [X + 4, 150], [X + 16, 112], [X + 42, 92], [X + 90, 88], [X + 300, 88], [X + 336, 96], [X + 350, 124], [X + 352, 236], [X + 346, 256, 's']]);
+  let s = `<clipPath id="busbody"><path d="${body}"/></clipPath>`;
+  // Roof rack with presents, behind the roof's edge.
+  s += gift(X + 84, 82, 50, 36, { box: '#d6263a', ribbon: '#f3c64a' });
+  s += gift(X + 146, 82, 64, 46, { box: '#ffffff', ribbon: '#d6263a', stripe: '#e0434f' });
+  s += gift(X + 222, 82, 44, 30, { box: '#2f6fd6', ribbon: '#ffffff' });
+  s += gift(X + 274, 82, 38, 24, { box: '#f2b631', ribbon: '#1f8a4c' });
+  s += `<rect x="${X + 64}" y="80" width="264" height="4" rx="2" fill="#5a5f6a"/>`;
+  for (let px = X + 70; px < X + 330; px += 42) s += `<rect x="${px}" y="82" width="3" height="8" fill="#5a5f6a"/>`;
+  // Two-tone paint: green below the belt, cream above.
+  s += `<g clip-path="url(#busbody)"><rect x="${X - 10}" y="60" width="380" height="130" fill="url(#buscream)"/><rect x="${X - 10}" y="188" width="380" height="80" fill="url(#busgreen)"/>`;
+  s += `<rect x="${X - 10}" y="60" width="380" height="220" fill="url(#busshade)"/></g>`;
+  s += `<path d="${body}" fill="none" stroke="#000" stroke-opacity="0.18" stroke-width="1.5"/>`;
+  s += `<path d="M${X + 1} 188H${X + 352}" stroke="#d9dee6" stroke-width="3"/><path d="M${X + 1} 189.5H${X + 352}" stroke="#8a929e" stroke-width="0.8"/>`;
+  // Skylights along the roof's edge.
+  for (let k = 0; k < 8; k += 1) s += `<rect x="${X + 64 + k * 33}" y="95" width="22" height="9" rx="3" fill="url(#glass)" stroke="#d9d2bc" stroke-width="1"/>`;
+  // Windscreen edge, the driver's window, and the side windows.
+  s += `<path d="${outline([[X + 12, 160, 's'], [X + 8, 142], [X + 20, 116], [X + 34, 112, 's'], [X + 34, 160, 's']])}" fill="url(#glass)" stroke="#d9d2bc" stroke-width="2"/>`;
+  for (const [x0, x1] of [[X + 44, X + 98], [X + 116, X + 176], [X + 190, X + 250], [X + 264, X + 324]]) {
+    s += `<rect x="${x0}" y="114" width="${x1 - x0}" height="48" rx="8" fill="url(#glass)" stroke="#d9d2bc" stroke-width="2.5"/>`;
+    s += `<path d="M${x0 + 10} 158L${x0 + 30} 118M${x0 + 20} 158L${x0 + 36} 126" stroke="#fff" stroke-width="3" opacity="0.35"/>`;
+  }
+  // Door seams, handles, vents.
+  s += `<path d="M${X + 38} 108V254M${X + 106} 106V254M${X + 184} 106V254" stroke="#000" stroke-opacity="0.22" stroke-width="1.4" fill="none"/>`;
+  s += `<rect x="${X + 88}" y="196" width="12" height="3.5" rx="1.5" fill="#d9dee6"/><rect x="${X + 172}" y="196" width="12" height="3.5" rx="1.5" fill="#d9dee6"/>`;
+  for (let k = 0; k < 5; k += 1) s += `<path d="M${X + 330} ${204 + k * 6}h14" stroke="#1f5c42" stroke-width="2.2" stroke-linecap="round"/>`;
+  s += stickers();
+  // Lights, mirror, bumpers.
+  s += `<ellipse cx="${X + 3}" cy="206" rx="7" ry="11" fill="#d9dee6"/><ellipse cx="${X + 1}" cy="206" rx="4.5" ry="8" fill="#fff6d0"/>`;
+  s += `<ellipse cx="${X + 6}" cy="172" rx="3" ry="4" fill="#f29a3a"/>`;
+  s += `<path d="M${X + 30} 152L${X + 20} 140" stroke="#8a929e" stroke-width="2"/><ellipse cx="${X + 18}" cy="136" rx="4" ry="7" fill="#d9dee6" stroke="#8a929e"/>`;
+  s += `<rect x="${X - 8}" y="240" width="26" height="10" rx="5" fill="#d9dee6" stroke="#8a929e"/><rect x="${X + 338}" y="240" width="24" height="10" rx="5" fill="#d9dee6" stroke="#8a929e"/>`;
+  // Wheels in their arches.
+  for (const cx of wheels) {
+    s += `<path d="M${cx - 33} 257A33 33 0 0 1 ${cx + 33} 257Z" fill="#1d1a1f" opacity="0.85"/>`;
+    s += `<circle cx="${cx}" cy="262" r="26" fill="#1d1a1f"/><circle cx="${cx}" cy="262" r="17" fill="none" stroke="#f4f1ea" stroke-width="5"/>`;
+    s += `<circle cx="${cx}" cy="262" r="12" fill="url(#chrome)"/><circle cx="${cx}" cy="262" r="3" fill="#8a929e"/>`;
+  }
+  return s;
+}
+
+// Rudolph's harness: a breast collar, a girth with a buckle, and a trace with
+// sleigh bells back to the bus's bumper.
+function harness() {
+  let s = '<path d="M647 178C628 196 630 220 650 232" stroke="#a8161f" stroke-width="6.5" fill="none" stroke-linecap="round"/>';
+  s += '<path d="M712 173C706 196 708 218 716 235" stroke="#a8161f" stroke-width="7" fill="none" stroke-linecap="round"/>';
+  s += '<rect x="704" y="199" width="12" height="11" rx="2" fill="none" stroke="#f3c64a" stroke-width="2.4"/>';
+  const P = [[636, 208], [690, 220], [752, 212], [BUS - 6, 240]];
+  s += `<path d="M${P[0]}C${P[1]} ${P[2]} ${P[3]}" stroke="#8e141c" stroke-width="4.5" fill="none" stroke-linecap="round"/>`;
+  for (const t of [0.22, 0.42, 0.62, 0.82]) {
+    const b = (i) => (1 - t) ** 3 * P[0][i] + 3 * (1 - t) ** 2 * t * P[1][i] + 3 * (1 - t) * t * t * P[2][i] + t ** 3 * P[3][i];
+    s += `<circle cx="${f(b(0))}" cy="${f(b(1) + 3.5)}" r="3.8" fill="url(#gold)"/><path d="M${f(b(0) - 2.4)} ${f(b(1) + 4.6)}h4.8" stroke="#9a6a10" stroke-width="1"/>`;
+  }
+  s += `<circle cx="${BUS - 6}" cy="240" r="4" fill="none" stroke="#d9dee6" stroke-width="2.4"/>`;
+  return s;
+}
+
 // The snow the group stands in, per mode: the scene's middle hill, where it stands.
 export const SNOW = {
   day: { base: '#e6eef7', shade: '#c4d4e6', drift: '#f4f8fc' },
@@ -253,18 +354,18 @@ export const SNOW = {
 /** Snow under the group, drawn behind it, with soft shadows at the feet. */
 export function snowBack(c) {
   let s = `<defs>${rad('snowbase', [[0, c.base], [0.7, c.base], [1, c.base, 0]])}</defs>`;
-  s += '<ellipse cx="410" cy="292" rx="430" ry="26" fill="url(#snowbase)"/>';
+  s += '<ellipse cx="590" cy="292" rx="610" ry="26" fill="url(#snowbase)"/>';
   s += `<ellipse cx="190" cy="288" rx="200" ry="14" fill="${c.shade}" opacity="0.6"/>`;
-  s += `<ellipse cx="474" cy="288" rx="70" ry="8" fill="${c.shade}" opacity="0.7"/><ellipse cx="696" cy="286" rx="70" ry="8" fill="${c.shade}" opacity="0.7"/>`;
+  s += `<ellipse cx="474" cy="288" rx="70" ry="8" fill="${c.shade}" opacity="0.7"/><ellipse cx="696" cy="286" rx="70" ry="8" fill="${c.shade}" opacity="0.7"/><ellipse cx="${BUS + 176}" cy="289" rx="190" ry="10" fill="${c.shade}" opacity="0.7"/>`;
   return s;
 }
 
 /** Snow drifts in front of the gifts and feet. */
 export function snowFront(c) {
-  return [[40, 50], [140, 60], [250, 56], [330, 40], [470, 60], [690, 70]].map(([x, rx]) => `<ellipse cx="${x}" cy="296" rx="${rx}" ry="8" fill="${c.drift}"/>`).join('');
+  return [[40, 50], [140, 60], [250, 56], [330, 40], [470, 60], [690, 70], [BUS + 60, 46], [BUS + 176, 60], [BUS + 290, 50]].map(([x, rx]) => `<ellipse cx="${x}" cy="296" rx="${rx}" ry="8" fill="${c.drift}"/>`).join('');
 }
 
-/** The group: tree, gifts, Santa, Rudolph; with `snow` (a SNOW entry), standing in it. */
+/** The group: tree, gifts, Santa, Rudolph and the bus; with `snow` (a SNOW entry), standing in it. */
 export function groupSvg({ snow = null } = {}) {
   const rnd = seeded(20261225);
   const defs = [
@@ -279,17 +380,22 @@ export function groupSvg({ snow = null } = {}) {
     rad('skin', [[0, '#fbd8bd'], [1, '#eeb592']], 0.4, 0.4, 0.7),
     lin('sack', [[0, '#a8744a'], [1, '#7a4c2a']], 0, 0, 1, 1),
     lin('fur-brown', [[0, '#a56b3f'], [1, '#7a4a2a']], 0, 0, 1, 1),
+    lin('busgreen', [[0, '#56b892'], [1, '#2f8a62']]),
+    lin('buscream', [[0, '#fffaec'], [1, '#eee5cc']]),
+    lin('busshade', [[0, '#fff', 0.18], [0.3, '#fff', 0], [0.85, '#000', 0], [1, '#000', 0.2]], 0, 0, 1, 0),
+    lin('glass', [[0, '#bfe0f2'], [1, '#7fa8c8']], 0, 0, 1, 1),
+    rad('chrome', [[0, '#ffffff'], [1, '#aab2be']], 0.4, 0.35, 0.7),
   ].join('');
   let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${GROUP.width} ${GROUP.height}"><defs>${defs}</defs>`;
   if (snow) s += snowBack(snow);
   s += tree(rnd) + star(TREE.x, TREE.top, 18);
   s += gifts();
-  s += rudolph() + santa();
+  s += bus() + rudolph() + harness() + santa();
   if (snow) s += snowFront(snow);
   return `${s}</svg>`;
 }
 
-/** The live parts over the baked group: twinkling tree lights and Rudolph's nose. */
+/** The live parts over the baked group: twinkling tree lights, Rudolph's nose, and at night the bus's headlight. */
 export function groupLive({ night }) {
   const glow = night ? 11 : 7;
   const halos = LIGHT_COLORS.map((c, i) => rad(`h${i}`, [[0, c, night ? 0.85 : 0.6], [0.35, c, night ? 0.35 : 0.2], [1, c, 0]])).join('');
@@ -302,5 +408,6 @@ export function groupLive({ night }) {
     s += `<g class="l" style="animation-duration:${d}s;animation-delay:${delay}s"><circle cx="${x}" cy="${y}" r="${glow}" fill="url(#h${LIGHT_COLORS.indexOf(c)})"/><circle cx="${x}" cy="${y}" r="3" fill="${c}"/><circle cx="${x - 0.8}" cy="${y - 0.8}" r="1.1" fill="#fff" opacity="0.85"/></g>`;
   });
   s += `<circle class="n" cx="600" cy="146" r="${night ? 26 : 18}" fill="url(#nose)"/>`;
+  if (night) s += `<defs>${rad('beam', [[0, '#fff3c4', 0.7], [1, '#fff3c4', 0]])}</defs><ellipse cx="${BUS - 6}" cy="206" rx="30" ry="20" fill="url(#beam)"/>`;
   return s;
 }
