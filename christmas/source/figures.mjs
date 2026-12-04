@@ -43,6 +43,26 @@ export const MARY = {
     'M14 -27 C24 -22 32 -12 34 -2',
     'M-20 -108 C-26 -86 -32 -56 -36 -28',
   ],
+  // Painted in color (paint()): regions in order, each clipped to the outline.
+  paint: {
+    light: 'right',
+    regions: [
+      { fill: '#2f5ea8', d: 'M-70 10 V-140 H70 V10 Z' },
+      { fill: '#b34a5c', d: 'M10 -88 C10 -83 7 -79 2 -75 C-4 -66 -8 -52 -9 -40 L10 -36 C22 -32 34 -26 44 -18 L70 -18 L70 -88 Z' },
+      { fill: '#eebf98', d: 'M15 -116 C9 -106 8 -96 10 -88 L12 -85 L40 -85 L40 -116 Z' },
+      { fill: '#eebf98', d: 'M20 -80 L30 -93 L40 -88 L36 -70 L26 -66 Z' },
+    ],
+    lines: [
+      { color: '#f4efe6', width: 2.6, d: 'M16 -115 C10 -106 9 -97 11 -89 C11 -86 10 -84 8 -82' },
+      { color: '#1b3a6e', d: 'M10 -86 C10 -83 7 -79 2 -75 C-6 -64 -12 -44 -16 -22 C-17 -12 -18 -5 -18 0' },
+      { color: '#1b3a6e', d: 'M10 -36 C22 -32 34 -26 44 -18' },
+      { color: '#1b3a6e', d: 'M14 -27 C24 -22 32 -12 34 -2' },
+      { color: '#1b3a6e', d: 'M-20 -108 C-26 -86 -32 -56 -36 -28' },
+      { color: '#7a2a38', d: 'M13 -61 C17 -66 21 -70 24 -72' },
+      { color: '#b98463', width: 1, d: 'M24 -79 L30 -86' },
+    ],
+    edge: '#1a1424',
+  },
 };
 
 // Joseph, standing, hooded and bearded, his hand on his staff.
@@ -68,6 +88,28 @@ export const JOSEPH = {
     'M10 -93 C12 -60 14 -30 16 -8',
   ],
   staff: 'M-47 4 C-47 -80 -45 -150 -48 -214',
+  paint: {
+    light: 'left',
+    staff: '#6b4524',
+    regions: [
+      { fill: '#5f7046', d: 'M-70 10 V-200 H70 V10 Z' },
+      { fill: '#a06a32', d: 'M-13 -200 L-13 -185 C-7 -178 -6 -166 -9 -156 C-11 -150 -10 -146 -6 -142 L4 -146 L8 -152 C14 -130 18 -112 21 -102 C22 -70 24 -40 26 -8 L40 0 L40 -200 Z' },
+      { fill: '#e2b48c', d: 'M-13 -185 C-7 -178 -6 -166 -8 -161 L-30 -161 L-30 -190 Z' },
+      { fill: '#6a5038', d: 'M-8 -161 C-10 -152 -10 -146 -6 -142 L-14 -139 L-30 -139 L-30 -161 Z' },
+      { fill: '#e2b48c', d: 'M-40 -141 L-54 -141 L-54 -121 L-40 -121 Z' },
+      { fill: '#4a3020', d: 'M-30 -101 C-5 -103 15 -103 23 -101.5 L23 -95.5 C15 -97 -5 -97 -30 -95 Z' },
+      { fill: '#3a281a', d: 'M-40 -6 H40 V6 H-40 Z' },
+    ],
+    lines: [
+      { color: '#6e4518', d: 'M-13 -185 C-7 -178 -6 -166 -9 -156 C-11 -150 -10 -146 -6 -142' },
+      { color: '#6e4518', d: 'M8 -152 C14 -130 18 -112 21 -102 C22 -70 24 -40 26 -8' },
+      { color: '#3d4a2c', d: 'M-10 -141 C-14 -130 -18 -120 -20 -112' },
+      { color: '#3d4a2c', d: 'M-8 -93 C-10 -60 -12 -30 -10 -8' },
+      { color: '#3d4a2c', d: 'M8 -93 C10 -60 12 -30 14 -8' },
+      { color: '#4a3726', width: 1, d: 'M-15 -156 C-14 -151 -13 -147 -11 -143' },
+    ],
+    edge: '#1a1424',
+  },
 };
 
 // A shepherd, in a short tunic, cloak and headcloth, face turned up to the
@@ -215,5 +257,28 @@ export function sheep(x, y, { color, cut, scale = 1, flip = false, grazing = fal
     : `<path d="${outline([[18, -38], [25, -44], [32, -48], [40, -47], [47, -42], [49, -38, 's'], [45, -35], [37, -36], [28, -32], [20, -30]])}"/>`
       + '<path d="M29 -45 L21 -52 L26 -42 Z"/>';
   if (cut) g += `<path d="M14 -40 C18 -32 18 -24 14 -18" stroke="${cut}" stroke-width="1.3" fill="none" stroke-linecap="round"/>`;
+  return `${g}</g>`;
+}
+
+/**
+ * A figure in color: its paint regions clipped to its outline, lit from
+ * paint.light (the side facing the light), its lines drawn over, and a thin
+ * dark edge so it holds against the lamplight. `id` must be unique in the
+ * picture.
+ */
+export function paint(fig, x, y, { id, scale = 1, flip = false }) {
+  const p = fig.paint;
+  const lit = (p.light === 'right') !== flip;
+  let g = `<g transform="${at(x, y, scale, flip)}">`;
+  g += `<clipPath id="${id}"><path d="${outline(fig.pts)}"/></clipPath>`;
+  g += `<linearGradient id="${id}-light" x1="${lit ? 1 : 0}" x2="${lit ? 0 : 1}" y1="0" y2="0">`
+    + '<stop offset="0" stop-color="#fff3d6" stop-opacity="0.3"/><stop offset="0.45" stop-color="#fff3d6" stop-opacity="0"/>'
+    + '<stop offset="0.6" stop-color="#140a04" stop-opacity="0"/><stop offset="1" stop-color="#140a04" stop-opacity="0.45"/></linearGradient>';
+  if (fig.staff) g += `<path d="${fig.staff}" stroke="${p.staff}" stroke-width="5.5" stroke-linecap="round" fill="none"/><path d="${fig.staff}" stroke="#2a1a0e" stroke-width="5.5" stroke-linecap="round" fill="none" opacity="0.35" transform="translate(1.6 0)"/>`;
+  g += `<g clip-path="url(#${id})">`;
+  for (const region of p.regions) g += `<path d="${region.d}" fill="${region.fill}"/>`;
+  for (const line of p.lines) g += `<path d="${line.d}" stroke="${line.color}" stroke-width="${line.width ?? 1.5}" stroke-linecap="round" fill="none"/>`;
+  g += `<rect x="-80" y="-230" width="160" height="240" fill="url(#${id}-light)"/></g>`;
+  g += `<path d="${outline(fig.pts)}" fill="none" stroke="${p.edge}" stroke-width="1.2" stroke-linejoin="round"/>`;
   return `${g}</g>`;
 }

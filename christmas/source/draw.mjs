@@ -7,13 +7,15 @@
 // The scene is 2400 x 480, drawn as a silhouette card: far hills with
 // Bethlehem and the Magi, the stable in the middle, shepherds and their flock
 // on the hills in front. HomeGlow shows it along the bottom of the screen,
-// covering the width, so the stable stays centered and narrow screens lose
-// the edges first.
+// covering the width and cropping the edges evenly. The stable stands at
+// x = 1540, about two-thirds of the way across a 16:9 or 16:10 screen, clear
+// of the dock at the bottom center; the shepherds come from the left.
+// Only the Holy Family is in color; everything else is a silhouette.
 
 import { writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BOY, CAMEL, DONKEY, JOSEPH, KNEELER, MARY, OX, SHEPHERD, f, figure, outline, sheep } from './figures.mjs';
+import { BOY, CAMEL, DONKEY, JOSEPH, KNEELER, MARY, OX, SHEPHERD, f, figure, outline, paint, sheep } from './figures.mjs';
 
 const ASSETS = join(dirname(fileURLToPath(import.meta.url)), '..', 'assets');
 const save = (name, svg) => writeFileSync(join(ASSETS, name), `${svg}\n`);
@@ -53,11 +55,12 @@ function palm(x, y, h, lean, color) {
 
 // ---------------------------------------------------------------- the land
 const W = 2400, H = 480;
+const SHIFT = 340; // the stable is drawn about x = 1200 and moved to 1540
 const bump = (x, c, w) => Math.exp(-(((x - c) / w) ** 2));
 const hazeY = (x) => 322 + 14 * Math.sin(x / 230 + 1) - 16 * bump(x, 1500, 500);
 const farY = (x) => 352 - 72 * bump(x, 430, 240) - 34 * bump(x, 2060, 380) + 8 * Math.sin(x / 170) + 4 * Math.sin(x / 61);
-const midY = (x) => 444 - 6 * bump(x, 1200, 380) - 30 * bump(x, 660, 230) - 26 * bump(x, 1760, 260) + 3 * Math.sin(x / 90);
-const nearY = (x) => 458 - 50 * bump(x, 1930, 330) - 24 * bump(x, 420, 260) + 2 * Math.sin(x / 40);
+const midY = (x) => 444 - 6 * bump(x, 1540, 380) - 30 * bump(x, 660, 230) - 24 * bump(x, 2060, 260) + 3 * Math.sin(x / 90);
+const nearY = (x) => 458 - 46 * bump(x, 1010, 300) - 24 * bump(x, 380, 240) - 18 * bump(x, 2160, 260) + 2 * Math.sin(x / 40);
 const land = (fn, color) => {
   let d = `M0 ${H}`;
   for (let x = 0; x <= W; x += 8) d += `L${x} ${f(fn(x))}`;
@@ -107,8 +110,8 @@ function stable(c) {
   // Halos, then Mary and Joseph.
   s += `<circle cx="${1118 + MARY.head[0]}" cy="${floor + MARY.head[1]}" r="20" fill="none" stroke="${c.halo}" stroke-width="2.5" opacity="0.85"/>`;
   s += `<circle cx="${1306 + JOSEPH.head[0]}" cy="${floor + JOSEPH.head[1]}" r="21" fill="none" stroke="${c.halo}" stroke-width="2.5" opacity="0.85"/>`;
-  s += figure(MARY, 1118, floor, { color: c.figure, cut: c.cutIn });
-  s += figure(JOSEPH, 1306, floor, { color: c.figure, cut: c.cutIn });
+  s += paint(MARY, 1118, floor, { id: 'mary' });
+  s += paint(JOSEPH, 1306, floor, { id: 'joseph' });
   // The manger, its straw catching the light, and the child.
   s += `<path d="M1150 398 L1250 398 L1238 420 L1162 420 Z" fill="${c.figure}"/>`;
   s += `<path d="M1153 405H1247M1157 412H1243M1176 399V419M1224 399V419" stroke="${c.cutIn}" stroke-width="1.4" opacity="0.8"/>`;
@@ -120,8 +123,12 @@ function stable(c) {
   }
   s += `<path d="${hay}" stroke="#f3c868" stroke-width="1.6" stroke-linecap="round"/>`;
   s += '<circle cx="1200" cy="388" r="90" fill="url(#holy)"/>';
-  s += '<ellipse cx="1204" cy="392" rx="25" ry="8.5" fill="#fff8e6"/><path d="M1186 392 Q1204 386 1224 391" stroke="#ead9b4" stroke-width="1.2" fill="none"/>';
-  s += '<circle cx="1180" cy="388" r="8" fill="#ffefd2"/><circle cx="1180" cy="388" r="13" fill="none" stroke="#ffd36a" stroke-width="2"/>';
+  s += '<circle cx="1180" cy="388" r="14" fill="#ffe08a" opacity="0.55"/><circle cx="1180" cy="388" r="14" fill="none" stroke="#e8a92a" stroke-width="1.6"/>';
+  s += '<path d="M1180 374.5V380M1166.5 388H1172M1193.5 388H1188" stroke="#c9821e" stroke-width="3" stroke-linecap="round"/>';
+  s += '<path d="M1184 384 C1196 381 1216 382 1228 386 C1232 389 1230 396 1224 398 C1210 401 1194 400 1184 396 Z" fill="#fbf6ea" stroke="#d9ccb0" stroke-width="1"/>';
+  s += '<path d="M1196 383 C1194 388 1194 395 1196 399M1208 382.5 C1206 388 1206 395 1208 400M1219 384 C1217 389 1217 395 1219 399" stroke="#d6c7a6" stroke-width="1.3" fill="none"/>';
+  s += '<circle cx="1180" cy="388" r="7.5" fill="#f2c8a0"/><path d="M1174 384 C1176 380 1184 380 1186 384" stroke="#8a5a30" stroke-width="1.6" fill="none"/>';
+  s += '<path d="M1182.5 388.5h1.6M1177.5 388.5h1.6" stroke="#6a4024" stroke-width="1" stroke-linecap="round"/>';
   // Posts, beam, braces, the thatched roof and a lantern.
   s += `<g fill="${c.figure}"><rect x="${L - 8}" y="${top}" width="16" height="${floor - top}"/><rect x="${R - 8}" y="${top}" width="16" height="${floor - top}"/>`;
   s += `<rect x="${L - 18}" y="${top - 6}" width="${R - L + 36}" height="12"/></g>`;
@@ -177,32 +184,32 @@ function scene(c) {
   s += `<radialGradient id="fireglow"><stop offset="0" stop-color="#ffb04a" stop-opacity="${c.fire}"/><stop offset="1" stop-color="#ffb04a" stop-opacity="0"/></radialGradient>`;
   s += '<linearGradient id="flame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a24"/><stop offset="0.6" stop-color="#ffc247"/><stop offset="1" stop-color="#fff1b0"/></linearGradient>';
   s += '</defs>';
-  s += `<ellipse cx="1200" cy="380" rx="1400" ry="190" fill="url(#horizon)"/>`;
+  s += `<ellipse cx="1400" cy="380" rx="1400" ry="190" fill="url(#horizon)"/>`;
   s += land(hazeY, c.haze);
   s += land(farY, c.far) + bethlehem(c);
   s += palm(300, farY(300) + 4, 50, 0.1, c.far) + palm(612, farY(612) + 4, 42, -0.12, c.far) + palm(660, farY(660) + 4, 54, 0.08, c.far);
   [1980, 2050, 2122].forEach((x, i) => { s += figure(CAMEL, x, farY(x) + 3, { color: c.far, scale: 0.44 - i * 0.02 }); });
   s += land(midY, c.mid);
   s += palm(770, midY(770) + 6, 175, -0.14, c.mid) + palm(836, midY(836) + 6, 140, 0.1, c.mid);
-  s += palm(1586, midY(1586) + 6, 185, 0.12, c.mid) + palm(1656, midY(1656) + 6, 128, -0.16, c.mid);
-  s += '<ellipse cx="1200" cy="448" rx="360" ry="46" fill="url(#spill)"/>';
-  s += stable(c);
+  s += palm(1846, midY(1846) + 6, 180, 0.12, c.mid) + palm(2250, midY(2250) + 6, 140, -0.14, c.mid);
+  s += `<ellipse cx="${1200 + SHIFT}" cy="448" rx="360" ry="46" fill="url(#spill)"/>`;
+  s += `<g transform="translate(${SHIFT} 0)">${stable(c)}</g>`;
   s += land(nearY, c.near);
   s += tufts(nearY, c.near, 0, W);
-  // The shepherds' field on the right, with their fire.
-  s += campfire(2050, nearY(2050) + 4, c);
+  // The shepherds, between their fire and the stable, facing it.
+  s += campfire(870, nearY(870) + 4, c);
   const out = { color: c.figure, cut: c.cutOut };
-  s += figure(SHEPHERD, 1780, nearY(1780) + 4, out);
-  s += figure(KNEELER, 1878, nearY(1878) + 4, out);
-  s += figure(BOY, 1968, nearY(1968) + 4, out);
-  for (const [x, sc, flip, graze] of [[1610, 0.9, true, true], [1690, 1, false, false], [1840, 0.7, true, false],
-    [2130, 1.05, true, true], [2210, 0.95, false, false], [2290, 1.1, true, true], [2350, 0.65, true, false], [2030, 0.75, false, true]]) {
+  s += figure(BOY, 950, nearY(950) + 4, { ...out, flip: true });
+  s += figure(KNEELER, 1050, nearY(1050) + 4, { ...out, flip: true });
+  s += figure(SHEPHERD, 1160, nearY(1160) + 4, { ...out, flip: true });
+  for (const [x, sc, flip, graze] of [[770, 0.8, false, true], [820, 0.65, true, false], [1232, 0.9, false, true],
+    [1830, 1, true, false], [1900, 0.75, true, true], [1996, 1.05, false, true], [2080, 0.9, true, false], [2170, 1.1, true, true], [2246, 0.7, false, false]]) {
     s += sheep(x, nearY(x) + 4, { ...out, scale: sc, flip, grazing: graze, random: rnd });
   }
-  // A shepherd and sheep on the left, watching from the other side.
+  // A shepherd and sheep further off on the left.
   s += figure(SHEPHERD, 520, nearY(520) + 4, { ...out, scale: 0.92, flip: true });
   for (const [x, sc, flip, graze] of [[260, 1, false, true], [340, 0.7, false, false], [420, 1.05, true, false],
-    [610, 0.95, false, true], [700, 0.8, false, false], [130, 0.9, true, true], [780, 1, false, true]]) {
+    [610, 0.95, false, true], [130, 0.9, true, true]]) {
     s += sheep(x, nearY(x) + 4, { ...out, scale: sc, flip, grazing: graze, random: rnd });
   }
   return `${s}</svg>`;
