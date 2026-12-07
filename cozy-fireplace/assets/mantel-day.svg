@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400">
+  <defs>
+    <radialGradient id="fireglow" cx="0.5" cy="0.75" r="0.65">
+      <stop offset="0" stop-color="#ffb347" stop-opacity="0.85"/>
+      <stop offset="0.6" stop-color="#e8722a" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#e8722a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#96602f"/>
+      <stop offset="1" stop-color="#6e421f"/>
+    </linearGradient>
+  </defs>
+  <!-- wall -->
+  <rect x="0" y="0" width="1200" height="400" fill="#f3e2c8"/>
+  <!-- wreath above the mantel -->
+  <circle cx="600" cy="46" r="26" fill="none" stroke="#2f6b3a" stroke-width="10"/>
+  <circle cx="600" cy="46" r="26" fill="none" stroke="#3d8148" stroke-width="4"/>
+  <circle cx="582" cy="34" r="4" fill="#b4233c"/>
+  <circle cx="618" cy="34" r="4" fill="#b4233c"/>
+  <circle cx="600" cy="66" r="4" fill="#b4233c"/>
+  <path d="M592 72 L600 84 L608 72 L600 66 Z" fill="#b4233c"/>
+  <!-- wooden floor -->
+  <rect x="0" y="336" width="1200" height="64" fill="#c9a06c"/>
+  <path d="M0 354 H1200 M0 374 H1200 M0 392 H1200" stroke="#b08a58" stroke-width="2"/>
+  <path d="M200 336 V354 M520 354 V374 M860 336 V354 M340 374 V392 M760 374 V392 M1040 354 V374" stroke="#b08a58" stroke-width="2"/>
+  <!-- braided rug in front of the hearth -->
+  <ellipse cx="600" cy="378" rx="270" ry="16" fill="#a33b3b" opacity="0.35"/>
+  <ellipse cx="600" cy="378" rx="210" ry="11" fill="#c98a5a" opacity="0.35"/>
+  <ellipse cx="600" cy="378" rx="150" ry="7" fill="#a33b3b" opacity="0.3"/>
+  <!-- garland swag along the mantel shelf -->
+  <path d="M80 92 Q 200 110 340 92 T 600 92 T 860 92 T 1120 92" fill="none" stroke="#2f6b3a" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="200" cy="102" r="4" fill="#b4233c"/>
+  <circle cx="470" cy="102" r="4" fill="#b4233c"/>
+  <circle cx="730" cy="102" r="4" fill="#b4233c"/>
+  <circle cx="1000" cy="102" r="4" fill="#b4233c"/>
+  <!-- mantel shelf -->
+  <rect x="80" y="88" width="1040" height="6" fill="#a9713d"/>
+  <rect x="80" y="94" width="1040" height="22" fill="url(#wood)"/>
+  <!-- brick surround -->
+  <rect x="430" y="116" width="340" height="220" fill="#a9714b"/>
+  <path d="M430 150 H770 M430 184 H770 M430 218 H770 M430 252 H770 M430 286 H770 M430 320 H770" stroke="#8f5c38" stroke-width="2"/>
+  <path d="M515 116 V150 M685 116 V150 M600 150 V184 M470 184 V218 M730 184 V218 M558 218 V252 M672 218 V252 M600 252 V286 M470 286 V320 M730 286 V320" stroke="#8f5c38" stroke-width="2"/>
+  <!-- firebox -->
+  <rect x="490" y="156" width="220" height="180" fill="#241209"/>
+  <ellipse cx="600" cy="310" rx="105" ry="58" fill="url(#fireglow)"/>
+  <!-- logs -->
+  <rect x="540" y="296" width="120" height="16" rx="8" fill="#5a3018" transform="rotate(-6 600 304)"/>
+  <rect x="545" y="310" width="110" height="15" rx="7" fill="#6b3a1e" transform="rotate(5 600 318)"/>
+  <!-- flames -->
+  <path d="M600 306 C 570 278 578 236 600 200 C 622 236 630 278 600 306 Z" fill="#e8722a"/>
+  <path d="M600 306 C 582 284 586 252 600 228 C 614 252 618 284 600 306 Z" fill="#f5a623"/>
+  <path d="M600 306 C 590 290 592 268 600 252 C 608 268 610 290 600 306 Z" fill="#ffd94d"/>
+  <!-- hearth -->
+  <rect x="400" y="336" width="400" height="6" fill="#b08a62"/>
+  <rect x="410" y="342" width="380" height="14" fill="#9a7a56"/>
+  <!-- stockings hanging from the shelf -->
+  <g>
+    <rect x="248" y="116" width="36" height="14" fill="#fffdf8"/>
+    <path d="M251 130 h30 v32 a15 15 0 0 1 -30 0 z" fill="#b4233c"/>
+    <circle cx="278" cy="160" r="8" fill="#b4233c"/>
+    <rect x="338" y="116" width="36" height="14" fill="#fffdf8"/>
+    <path d="M341 130 h30 v32 a15 15 0 0 1 -30 0 z" fill="#2f7a4a"/>
+    <circle cx="368" cy="160" r="8" fill="#2f7a4a"/>
+    <rect x="848" y="116" width="36" height="14" fill="#fffdf8"/>
+    <path d="M851 130 h30 v32 a15 15 0 0 1 -30 0 z" fill="#c98a2d"/>
+    <circle cx="878" cy="160" r="8" fill="#c98a2d"/>
+    <rect x="938" y="116" width="36" height="14" fill="#fffdf8"/>
+    <path d="M941 130 h30 v32 a15 15 0 0 1 -30 0 z" fill="#b4233c"/>
+    <circle cx="968" cy="160" r="8" fill="#b4233c"/>
+  </g>
+  <!-- candlesticks on the shelf -->
+  <g>
+    <rect x="156" y="62" width="9" height="26" fill="#f5ead9"/>
+    <ellipse cx="160" cy="56" rx="4" ry="8" fill="#f5a623"/>
+    <rect x="1036" y="62" width="9" height="26" fill="#f5ead9"/>
+    <ellipse cx="1040" cy="56" rx="4" ry="8" fill="#f5a623"/>
+  </g>
+</svg>

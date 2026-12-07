@@ -1,0 +1,266 @@
+{
+ "ambience": [
+  {
+   "colors": [
+    "#f7e3cf",
+    "#f6d9b0",
+    "#f2c98f",
+    "#fbeed6"
+   ],
+   "count": [
+    3,
+    4
+   ],
+   "layer": "blobs",
+   "modes": [
+    "light"
+   ],
+   "opacity": 0.35,
+   "seconds": [
+    45,
+    90
+   ],
+   "size": [
+    40,
+    85
+   ]
+  },
+  {
+   "colors": [
+    "#3a2412",
+    "#4a2c14",
+    "#2e1c10",
+    {
+     "color": "#6b3a12",
+     "weight": 0.5
+    }
+   ],
+   "count": [
+    3,
+    4
+   ],
+   "layer": "blobs",
+   "modes": [
+    "dark"
+   ],
+   "opacity": 0.35,
+   "seconds": [
+    45,
+    90
+   ],
+   "size": [
+    40,
+    85
+   ]
+  },
+  {
+   "anchor": "bottom",
+   "height": "100vh",
+   "layer": "image",
+   "modes": [
+    "light"
+   ],
+   "src": "assets/scene-tall-v2.jpg"
+  },
+  {
+   "anchor": "bottom",
+   "height": "100vh",
+   "layer": "image",
+   "modes": [
+    "dark"
+   ],
+   "opacity": 0.6,
+   "src": "assets/scene-tall-v2.jpg"
+  }
+ ],
+ "author": "adamecker",
+ "colors": {
+  "accent": "#b45309",
+  "primary": "#faf3e7",
+  "secondary": "#2f5c3a"
+ },
+ "confetti": {
+  "cast": {
+   "count": [
+    3,
+    4
+   ],
+   "height": [
+    6,
+    9
+   ],
+   "path": "arc",
+   "pictures": [
+    {
+     "aspect": 1,
+     "src": "assets/snowflake.svg"
+    }
+   ],
+   "seconds": [
+    5,
+    8
+   ]
+  },
+  "colors": {
+   "dark": [
+    "#ff6b6b",
+    "#f3c64a",
+    "#fff2d6",
+    "#5ccf8a",
+    "#e8a33d"
+   ],
+   "light": [
+    "#b4233c",
+    "#c98a2d",
+    "#f2e3c6",
+    "#2f7a4a",
+    "#e8a33d"
+   ]
+  },
+  "mix": 0.25,
+  "pictures": [
+   {
+    "aspect": 1,
+    "height": 18,
+    "src": "assets/snowflake.svg"
+   }
+  ],
+  "shapes": [
+   "square",
+   "circle",
+   "streamer"
+  ]
+ },
+ "description": "A quiet evening by the fire: stockings hung on the mantel, a decorated Christmas tree, and warm firelight.",
+ "extends": "classic",
+ "id": "cozy-fireplace",
+ "manifestVersion": 10,
+ "modes": [
+  "light",
+  "dark"
+ ],
+ "mui": {
+  "fontFamily": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif",
+  "headingFontFamily": "Georgia, 'Times New Roman', serif",
+  "pillButtons": true,
+  "radius": 12
+ },
+ "muiModes": {
+  "dark": {
+   "background": "#17100b",
+   "divider": "#4a3423",
+   "error": "#ef6b80",
+   "paper": "#241812",
+   "primary": "#f0a848",
+   "secondary": "#7cc491",
+   "text": "#f5ead9",
+   "textSecondary": "#c4b09a"
+  },
+  "light": {
+   "background": "#faf3e7",
+   "divider": "#e8d8c4",
+   "error": "#b4233c",
+   "paper": "#fffdf8",
+   "primary": "#b45309",
+   "secondary": "#2f5c3a",
+   "text": "#2b1d16",
+   "textSecondary": "#6b564a"
+  }
+ },
+ "name": "Cozy Fireplace",
+ "tokens": {
+  "all": {
+   "--hg-button-radius": "999px",
+   "--hg-button-weight": "600",
+   "--hg-error": "#b4233c",
+   "--hg-error-hover": "#981d33",
+   "--hg-error-surface": "rgba(180, 35, 60, 0.12)",
+   "--hg-font-body": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif",
+   "--hg-font-heading": "Georgia, 'Times New Roman', serif",
+   "--hg-frame-decoration-style": "double",
+   "--hg-frame-decoration-width": "4px",
+   "--hg-frame-inset": "12px 6px 6px",
+   "--hg-frame-radius": "14px",
+   "--hg-heading-letter-spacing": "0.3px",
+   "--hg-heading-transform": "none",
+   "--hg-meter-cap": "round",
+   "--hg-meter-fill": "var(--accent)",
+   "--hg-meter-thickness": "4px",
+   "--hg-radius-lg": "16px",
+   "--hg-radius-md": "12px",
+   "--hg-radius-sm": "6px",
+   "--success": "#2e7d4f",
+   "--warning": "#c07f12"
+  },
+  "dark": {
+   "--accent": "#FFC46B",
+   "--accent-rgb": "255, 196, 107",
+   "--background": "#17100b",
+   "--border": "#4a3423",
+   "--bottom-bar-bg": "rgba(26, 14, 9, 0.92)",
+   "--card-bg": "rgba(46, 27, 19, 0.88)",
+   "--card-border": "rgba(255, 212, 168, 0.20)",
+   "--dock-active-bg": "#b45309",
+   "--dock-active-border": "#f2c14e",
+   "--dock-active-icon": "#ffffff",
+   "--dock-bg": "rgba(26, 14, 9, 0.92)",
+   "--dock-border": "rgba(255, 212, 168, 0.22)",
+   "--dock-icon": "#c4b09a",
+   "--dock-separator": "rgba(245, 234, 217, 0.16)",
+   "--hg-button-bg": "linear-gradient(135deg, #c2571b, #96400f)",
+   "--hg-button-quiet-border": "#7a5233",
+   "--hg-button-text": "#ffffff",
+   "--hg-frame-bg": "rgba(46, 27, 19, 0.82)",
+   "--hg-frame-backdrop": "blur(10px)",
+   "--hg-frame-decoration-color": "rgba(240, 168, 72, 0.45)",
+   "--hg-frame-image": "linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 45%)",
+   "--hg-frame-shadow": "inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 32px rgba(0, 0, 0, 0.45)",
+   "--hg-frame-shadow-hover": "inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 26px rgba(240, 168, 72, 0.22)",
+   "--hg-hover": "rgba(240, 168, 72, 0.14)",
+   "--hg-meter-track": "rgba(245, 234, 217, 0.16)",
+   "--hg-page-image": "radial-gradient(30% 28% at 78% 88%, rgba(255, 143, 61, 0.24), transparent 70%), radial-gradient(30% 28% at 18% 12%, rgba(255, 214, 140, 0.08), transparent 70%), linear-gradient(180deg, #1A0E08 0%, #21110B 100%)",
+   "--primary": "#f5ead9",
+   "--secondary": "#7cc491",
+   "--shadow": "0 12px 32px rgba(5, 2, 1, 0.48)",
+   "--surface": "#241812",
+   "--text": "#f5ead9",
+   "--text-secondary": "#d6c2a8"
+  },
+  "light": {
+   "--accent": "#8F3E07",
+   "--accent-rgb": "143, 62, 7",
+   "--background": "#faf3e7",
+   "--border": "#e8d8c4",
+   "--bottom-bar-bg": "rgba(255, 252, 248, 0.94)",
+   "--card-bg": "rgba(255, 252, 247, 0.90)",
+   "--card-border": "rgba(124, 74, 42, 0.08)",
+   "--dock-active-bg": "#b45309",
+   "--dock-active-border": "#f2c14e",
+   "--dock-active-icon": "#ffffff",
+   "--dock-bg": "rgba(250, 242, 230, 0.96)",
+   "--dock-border": "rgba(124, 74, 42, 0.22)",
+   "--dock-icon": "#6b564a",
+   "--dock-separator": "rgba(43, 29, 22, 0.12)",
+   "--hg-button-bg": "linear-gradient(135deg, #c2571b, #96400f)",
+   "--hg-button-quiet-border": "#e3b98a",
+   "--hg-button-text": "#ffffff",
+   "--hg-frame-bg": "rgba(255, 252, 247, 0.88)",
+   "--hg-frame-backdrop": "blur(10px)",
+   "--hg-frame-decoration-color": "rgba(184, 134, 43, 0.75)",
+   "--hg-frame-image": "linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 45%)",
+   "--hg-frame-shadow": "inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 10px 30px rgba(90, 50, 30, 0.14)",
+   "--hg-frame-shadow-hover": "inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 14px 38px rgba(90, 50, 30, 0.2), 0 0 26px rgba(232, 134, 44, 0.25)",
+   "--hg-hover": "rgba(180, 83, 9, 0.08)",
+   "--hg-meter-track": "rgba(43, 29, 22, 0.12)",
+   "--hg-page-image": "radial-gradient(30% 28% at 78% 88%, rgba(255, 143, 61, 0.10), transparent 70%), radial-gradient(40% 30% at 15% 10%, rgba(255, 228, 176, 0.15), transparent 70%), linear-gradient(180deg, #EDE0CE 0%, #F6ECE0 100%)",
+   "--primary": "#faf3e7",
+   "--secondary": "#2f5c3a",
+   "--shadow": "0 8px 24px rgba(88, 48, 24, 0.08)",
+   "--surface": "#fffdf8",
+   "--text": "#2b1d16",
+   "--text-secondary": "#6b564a"
+  }
+ },
+ "variety": "load",
+ "version": "1.0.8"
+}
