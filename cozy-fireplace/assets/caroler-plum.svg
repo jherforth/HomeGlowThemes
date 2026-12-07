@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 200">
+  <!-- caroler in a plum coat, holding a songbook -->
+  <ellipse cx="38" cy="182" rx="9" ry="5" fill="#3a2a20"/>
+  <ellipse cx="62" cy="182" rx="9" ry="5" fill="#3a2a20"/>
+  <path d="M50 76 L30 86 L25 166 Q25 176 35 176 L65 176 Q75 176 75 166 L70 86 Z" fill="#6b4a7a"/>
+  <rect x="27" y="158" width="46" height="9" fill="#543a60"/>
+  <rect x="36" y="72" width="28" height="9" fill="#e8a33d"/>
+  <rect x="56" y="81" width="9" height="20" fill="#e8a33d"/>
+  <circle cx="50" cy="56" r="17" fill="#f2c9a0"/>
+  <path d="M33 52 Q33 34 50 34 Q67 34 67 52 L61 52 Q61 42 50 42 Q39 42 39 52 Z" fill="#2f7a4a"/>
+  <rect x="31" y="50" width="38" height="7" rx="3" fill="#2f7a4a"/>
+  <circle cx="44" cy="54" r="1.8" fill="#2b1d16"/>
+  <circle cx="56" cy="54" r="1.8" fill="#2b1d16"/>
+  <path d="M45 62 Q50 66 55 62" stroke="#2b1d16" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <path d="M34 92 L38 114 M66 92 L62 114" stroke="#543a60" stroke-width="6" stroke-linecap="round"/>
+  <path d="M50 106 L34 98 L34 122 L50 130 Z" fill="#fffdf8" stroke="#c9bfae" stroke-width="1"/>
+  <path d="M50 106 L66 98 L66 122 L50 130 Z" fill="#fffdf8" stroke="#c9bfae" stroke-width="1"/>
+  <path d="M50 106 L50 130 M38 106 L47 110 M38 114 L47 118 M53 110 L62 106 M53 118 L62 114" stroke="#b0a894" stroke-width="1" fill="none"/>
+  <circle cx="36" cy="112" r="4" fill="#f2c9a0"/>
+  <circle cx="64" cy="112" r="4" fill="#f2c9a0"/>
+</svg>
