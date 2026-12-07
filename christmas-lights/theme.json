@@ -1,0 +1,463 @@
+{
+ "ambience": [
+  {
+   "colors": [
+    {
+     "color": "#FFE099",
+     "weight": 2
+    },
+    {
+     "color": "#FFC96E",
+     "weight": 2
+    },
+    {
+     "color": "#FF9A47",
+     "weight": 1
+    }
+   ],
+   "count": [
+    2,
+    3
+   ],
+   "layer": "blobs",
+   "modes": [
+    "dark"
+   ],
+   "opacity": 0.12,
+   "seconds": [
+    60,
+    90
+   ],
+   "size": [
+    50,
+    70
+   ]
+  },
+  {
+   "colors": [
+    "#ffffff",
+    "#fff4d6",
+    "#dfe6ff"
+   ],
+   "count": [
+    200,
+    280
+   ],
+   "layer": "dots",
+   "modes": [
+    "dark"
+   ],
+   "opacity": [
+    0.3,
+    1
+   ],
+   "size": [
+    0.4,
+    2
+   ]
+  },
+  {
+   "anchor": "bottom",
+   "height": "100vh",
+   "layer": "image",
+   "modes": [
+    "light"
+   ],
+   "src": "assets/scene-tall-day.jpg"
+  },
+  {
+   "anchor": "bottom",
+   "height": "100vh",
+   "layer": "image",
+   "modes": [
+    "dark"
+   ],
+   "src": "assets/scene-tall-night.jpg"
+  },
+  {
+   "blur": [
+    1.5,
+    3
+   ],
+   "colors": [
+    {
+     "color": "#FFE09E",
+     "weight": 4
+    },
+    {
+     "color": "#E64B4B",
+     "weight": 1.5
+    },
+    {
+     "color": "#3FB96F",
+     "weight": 1.5
+    },
+    {
+     "color": "#4DA1FF",
+     "weight": 1.5
+    },
+    {
+     "color": "#FF9A47",
+     "weight": 1.5
+    }
+   ],
+   "count": [
+    18,
+    28
+   ],
+   "layer": "particles",
+   "modes": [
+    "dark"
+   ],
+   "motion": "twinkle",
+   "opacity": 0.85,
+   "seconds": [
+    2.5,
+    6
+   ],
+   "size": [
+    3,
+    6
+   ],
+   "span": [
+    0,
+    100
+   ]
+  },
+  {
+   "colors": [
+    "#E5C88F",
+    "#C97A72",
+    "#7FB894",
+    "#7FA8D6",
+    "#E8A86B"
+   ],
+   "count": [
+    14,
+    20
+   ],
+   "layer": "particles",
+   "modes": [
+    "light"
+   ],
+   "motion": "twinkle",
+   "opacity": 0.6,
+   "seconds": [
+    2.5,
+    6
+   ],
+   "size": [
+    3,
+    5
+   ],
+   "span": [
+    0,
+    100
+   ]
+  },
+  {
+   "colors": [
+    "#B7C7DE"
+   ],
+   "count": [
+    18,
+    26
+   ],
+   "drift": 40,
+   "layer": "particles",
+   "modes": [
+    "light"
+   ],
+   "motion": "fall",
+   "opacity": 0.95,
+   "seconds": [
+    16,
+    32
+   ],
+   "size": [
+    3,
+    5
+   ],
+   "span": [
+    0,
+    100
+   ]
+  },
+  {
+   "bend": [
+    2,
+    5
+   ],
+   "every": [
+    120,
+    300
+   ],
+   "height": [
+    8,
+    10
+   ],
+   "layer": "flyby",
+   "opacity": 0.45,
+   "path": "arc",
+   "pictures": [
+    {
+     "aspect": 3.5,
+     "src": "assets/sleigh.svg",
+     "tint": {
+      "dark": [
+       "#e6ebff"
+      ],
+      "light": [
+       "#33405e"
+      ]
+     }
+    }
+   ],
+   "seconds": [
+    40,
+    60
+   ],
+   "span": [
+    7,
+    14
+   ]
+  },
+  {
+   "colors": [
+    "#FFFFFF"
+   ],
+   "count": [
+    18,
+    26
+   ],
+   "drift": 40,
+   "layer": "particles",
+   "modes": [
+    "dark"
+   ],
+   "motion": "fall",
+   "opacity": 0.75,
+   "seconds": [
+    16,
+    32
+   ],
+   "size": [
+    3,
+    5.5
+   ],
+   "span": [
+    0,
+    100
+   ]
+  }
+ ],
+ "author": "adamecker",
+ "colors": {
+  "accent": "#b02a30",
+  "primary": "#dfe8f2",
+  "secondary": "#2f6b4a"
+ },
+ "confetti": {
+  "cast": {
+   "count": [
+    2,
+    3
+   ],
+   "height": [
+    8,
+    11
+   ],
+   "path": "arc",
+   "pictures": [
+    {
+     "aspect": 3.5,
+     "src": "assets/sleigh.svg",
+     "tint": {
+      "dark": [
+       "#e6ebff"
+      ],
+      "light": [
+       "#33405e"
+      ]
+     }
+    }
+   ],
+   "seconds": [
+    5,
+    8
+   ]
+  },
+  "colors": {
+   "dark": [
+    "#FFE09E",
+    "#E64B4B",
+    "#3FB96F",
+    "#4DA1FF",
+    "#FF9A47",
+    "#ffffff"
+   ],
+   "light": [
+    "#E5C88F",
+    "#C97A72",
+    "#7FB894",
+    "#7FA8D6",
+    "#E8A86B",
+    "#ffffff"
+   ]
+  },
+  "mix": 0.25,
+  "pictures": [
+   {
+    "aspect": 0.71,
+    "height": 18,
+    "src": "assets/bulb.svg"
+   }
+  ],
+  "shapes": [
+   "square",
+   "circle",
+   "streamer"
+  ]
+ },
+ "description": "A street of houses dressed in Christmas lights: bulb-strung rooflines and lit windows over snowy ground, twinkling colored bulbs, a crescent moon after dark, and Santa's sleigh drifting slowly across the sky.",
+ "extends": "classic",
+ "id": "christmas-lights",
+ "manifestVersion": 10,
+ "modes": [
+  "light",
+  "dark"
+ ],
+ "mui": {
+  "fontFamily": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif",
+  "headingFontFamily": "Georgia, 'Times New Roman', serif",
+  "pillButtons": true,
+  "radius": 14
+ },
+ "muiModes": {
+  "dark": {
+   "background": "#060B1A",
+   "divider": "#2a3660",
+   "error": "#ef6b80",
+   "paper": "#172442",
+   "primary": "#f2b631",
+   "secondary": "#5ccf8a",
+   "text": "#f2f4fa",
+   "textSecondary": "#b9c2d8"
+  },
+  "light": {
+   "background": "#EAF1F8",
+   "divider": "#d5dde8",
+   "error": "#b4233c",
+   "paper": "#ffffff",
+   "primary": "#b02a30",
+   "secondary": "#2f6b4a",
+   "text": "#22304a",
+   "textSecondary": "#5a6a84"
+  }
+ },
+ "name": "Christmas Lights",
+ "ornaments": [
+  {
+   "anchor": "top",
+   "aspect": 4,
+   "size": "26px",
+   "src": {
+    "dark": "assets/bulb-swag-dark.svg",
+    "light": "assets/bulb-swag.svg"
+   }
+  }
+ ],
+ "tokens": {
+  "all": {
+   "--hg-button-radius": "999px",
+   "--hg-button-weight": "600",
+   "--hg-error": "#b4233c",
+   "--hg-error-hover": "#981d33",
+   "--hg-error-surface": "rgba(180, 35, 60, 0.12)",
+   "--hg-font-body": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif",
+   "--hg-font-heading": "Georgia, 'Times New Roman', serif",
+   "--hg-frame-decoration-style": "solid",
+   "--hg-frame-decoration-width": "2px",
+   "--hg-frame-inset": "12px 6px 6px",
+   "--hg-frame-radius": "16px",
+   "--hg-heading-letter-spacing": "0.3px",
+   "--hg-heading-transform": "none",
+   "--hg-meter-cap": "round",
+   "--hg-meter-fill": "var(--accent)",
+   "--hg-meter-thickness": "5px",
+   "--hg-radius-lg": "20px",
+   "--hg-radius-md": "14px",
+   "--hg-radius-sm": "8px",
+   "--success": "#2f8a55",
+   "--warning": "#c07f12"
+  },
+  "dark": {
+   "--accent": "#FFD34D",
+   "--accent-rgb": "255, 211, 77",
+   "--background": "#060B1A",
+   "--border": "#2a3660",
+   "--bottom-bar-bg": "rgba(13, 22, 43, 0.92)",
+   "--card-bg": "rgba(22, 33, 58, 0.84)",
+   "--card-border": "rgba(176, 204, 245, 0.10)",
+   "--dock-active-bg": "#c62f3a",
+   "--dock-active-border": "#f2b631",
+   "--dock-active-icon": "#ffffff",
+   "--dock-bg": "rgba(14, 22, 42, 0.92)",
+   "--dock-border": "rgba(196, 220, 255, 0.22)",
+   "--dock-icon": "#cfd6e8",
+   "--dock-separator": "rgba(242, 244, 250, 0.16)",
+   "--hg-button-bg": "linear-gradient(135deg, #d93a46, #a81f2c)",
+   "--hg-button-quiet-border": "#8a4a58",
+   "--hg-button-text": "#ffffff",
+   "--hg-frame-bg": "rgba(23, 36, 66, 0.80)",
+   "--hg-frame-decoration-color": "rgba(232, 184, 92, 0.36)",
+   "--hg-frame-image": "linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 45%)",
+   "--hg-frame-shadow": "inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 32px rgba(0, 0, 0, 0.45)",
+   "--hg-frame-shadow-hover": "inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 26px rgba(242, 182, 49, 0.22)",
+   "--hg-hover": "rgba(242, 182, 49, 0.14)",
+   "--hg-meter-track": "rgba(242, 244, 250, 0.16)",
+   "--hg-page-image": "radial-gradient(24% 26% at 82% 10%, rgba(255, 238, 194, 0.10), transparent 70%), linear-gradient(180deg, #0B1428 0%, #0E1830 55%, #162647 100%)",
+   "--primary": "#f3f5fb",
+   "--secondary": "#5ccf8a",
+   "--shadow": "0 12px 32px rgba(2, 6, 18, 0.48)",
+   "--surface": "#172442",
+   "--text": "#f2f4fa",
+   "--text-secondary": "#b9c2d8"
+  },
+  "light": {
+   "--accent": "#b02a30",
+   "--accent-rgb": "176, 42, 48",
+   "--background": "#EAF1F8",
+   "--border": "#d5dde8",
+   "--bottom-bar-bg": "rgba(255, 255, 255, 0.94)",
+   "--card-bg": "rgba(252, 254, 255, 0.90)",
+   "--card-border": "rgba(154, 182, 214, 0.45)",
+   "--dock-active-bg": "#b02a30",
+   "--dock-active-border": "#e8b64c",
+   "--dock-active-icon": "#ffffff",
+   "--dock-bg": "rgba(242, 247, 253, 0.94)",
+   "--dock-border": "rgba(112, 142, 178, 0.42)",
+   "--dock-icon": "#4a5868",
+   "--dock-separator": "rgba(34, 48, 74, 0.12)",
+   "--hg-button-bg": "linear-gradient(135deg, #c03338, #8f1f26)",
+   "--hg-button-quiet-border": "#e3a4aa",
+   "--hg-button-text": "#ffffff",
+   "--hg-frame-bg": "rgba(255, 255, 255, 0.86)",
+   "--hg-frame-decoration-color": "rgba(72, 104, 142, 0.35)",
+   "--hg-frame-image": "linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 45%)",
+   "--hg-frame-shadow": "inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 10px 30px rgba(40, 60, 100, 0.14)",
+   "--hg-frame-shadow-hover": "inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 14px 38px rgba(40, 60, 100, 0.2), 0 0 24px rgba(176, 42, 48, 0.18)",
+   "--hg-hover": "rgba(176, 42, 48, 0.08)",
+   "--hg-meter-track": "rgba(34, 48, 74, 0.1)",
+   "--hg-page-image": "radial-gradient(30% 26% at 72% 20%, rgba(255, 243, 214, 0.5), transparent 70%), linear-gradient(180deg, #A8C7E7 0%, #CDE0F4 42%, #E8F1FA 76%, #E8F1FA 100%)",
+   "--primary": "#dfe8f2",
+   "--secondary": "#2f6b4a",
+   "--shadow": "0 8px 24px rgba(36, 66, 104, 0.09)",
+   "--surface": "#ffffff",
+   "--text": "#22304a",
+   "--text-secondary": "#5a6a84"
+  }
+ },
+ "variety": "load",
+ "version": "1.0.8"
+}

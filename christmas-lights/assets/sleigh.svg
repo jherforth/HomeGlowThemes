@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 120">
+  <!-- Santa's sleigh silhouette, facing right: two reindeer, reins, sleigh, Santa and his sack.
+       One flat fill so a theme can recolor it with `tint`. -->
+  <g fill="#000000">
+    <!-- Rear reindeer (smaller, higher, behind) -->
+    <ellipse cx="62" cy="64" rx="30" ry="15"/>
+    <path d="M86,56 Q98,38 106,28 L112,33 Q104,46 96,60 Z"/>
+    <ellipse cx="114" cy="27" rx="12" ry="7" transform="rotate(-18 114 27)"/>
+    <ellipse cx="125" cy="30" rx="5" ry="4"/>
+    <path d="M102,22 L94,8 M104,22 L108,6 M103,15 L94,11 M103,15 L112,10" stroke="#000000" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+    <path d="M104,24 L96,18 L100,28 Z"/>
+    <path d="M84,72 L88,102 M76,74 L78,102 M48,74 L44,102 M40,72 L38,102" stroke="#000000" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+    <path d="M34,56 L22,48 L27,62 Z"/>
+    <!-- Front reindeer -->
+    <ellipse cx="128" cy="78" rx="34" ry="17"/>
+    <path d="M154,70 Q166,50 172,38 L178,44 Q170,58 162,74 Z"/>
+    <ellipse cx="180" cy="36" rx="13" ry="8" transform="rotate(-20 180 36)"/>
+    <ellipse cx="192" cy="40" rx="6" ry="4.5"/>
+    <path d="M176,28 L168,12 M178,28 L182,10 M175,20 L165,15 M175,20 L185,14" stroke="#000000" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+    <path d="M170,30 L162,24 L166,34 Z"/>
+    <path d="M150,86 L154,110 M142,88 L144,110 M112,88 L108,110 M104,86 L102,110" stroke="#000000" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <path d="M96,68 L84,60 L88,74 Z"/>
+    <!-- Reins from the sleigh to the reindeer -->
+    <path d="M342,62 L186,38 M342,68 L120,30" stroke="#000000" stroke-width="1.8" fill="none"/>
+    <!-- Sleigh hull with curled prow -->
+    <path d="M262,78 L264,88 Q266,100 286,102 L396,102 Q412,102 412,90 L412,84 Q412,74 400,74 L394,74 L394,66 L382,66 L382,74 L302,74 Q276,74 262,78 Z"/>
+    <!-- Runners -->
+    <rect x="276" y="104" width="132" height="4" rx="2"/>
+    <rect x="292" y="100" width="4" height="6"/>
+    <rect x="388" y="100" width="4" height="6"/>
+    <!-- Santa's sack at the back of the sleigh -->
+    <circle cx="282" cy="62" r="12"/>
+    <path d="M276,52 L272,42 L280,46 L286,40 L288,52 Z"/>
+    <!-- Santa, seated -->
+    <path d="M302,76 Q296,52 312,46 Q330,40 340,52 Q348,62 344,76 Z"/>
+    <circle cx="318" cy="37" r="9"/>
+    <path d="M312,44 L322,44 L317,55 Z"/>
+    <path d="M310,31 L304,16 L322,25 Z"/>
+    <circle cx="303" cy="15" r="3.5"/>
+  </g>
+</svg>
