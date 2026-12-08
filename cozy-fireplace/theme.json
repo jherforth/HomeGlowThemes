@@ -93,7 +93,7 @@
    "pictures": [
     {
      "aspect": 1,
-     "src": "assets/snowflake.svg"
+     "src": "assets/snowflake.png"
     }
    ],
    "seconds": [
@@ -122,7 +122,7 @@
    {
     "aspect": 1,
     "height": 18,
-    "src": "assets/snowflake.svg"
+    "src": "assets/snowflake.png"
    }
   ],
   "shapes": [
@@ -262,5 +262,5 @@
   }
  },
  "variety": "load",
- "version": "1.0.8"
+ "version": "1.0.9"
 }
