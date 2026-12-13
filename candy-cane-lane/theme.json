@@ -1,7 +1,7 @@
 {
  "manifestVersion": 10,
  "id": "candy-cane-lane",
- "version": "1.0.7",
+ "version": "1.0.8",
  "author": "adamecker",
  "name": "Candy Cane Lane",
  "description": "A gingerbread house and cottage along a snowy lane, candy canes, peppermint lollipops and gumdrops in a warm cream day, and a cocoa night after dark, with soft powdered-sugar snowfall.",
@@ -489,7 +489,7 @@
    "pictures": [
     {
      "aspect": 0.83,
-     "src": "assets/gingerbread-man.svg"
+     "src": "assets/gingerbread-man.png"
     }
    ],
    "seconds": [
@@ -516,11 +516,11 @@
    "pictures": [
     {
      "aspect": 0.83,
-     "src": "assets/gingerbread-man.svg"
+     "src": "assets/gingerbread-man.png"
     },
     {
      "aspect": 0.3,
-     "src": "assets/candy-cane.svg"
+     "src": "assets/candy-cane.png"
     }
    ],
    "seconds": [
@@ -553,12 +553,12 @@
    {
     "aspect": 1,
     "height": 18,
-    "src": "assets/peppermint.svg"
+    "src": "assets/peppermint-confetti.png"
    },
    {
     "aspect": 1.25,
     "height": 18,
-    "src": "assets/gumdrop-red.svg"
+    "src": "assets/gumdrop-red.png"
    }
   ],
   "shapes": [

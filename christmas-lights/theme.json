@@ -184,38 +184,31 @@
    ]
   },
   {
+   "begin": "underway",
    "bend": [
     2,
     5
    ],
    "every": [
-    120,
-    300
+    60,
+    120
    ],
    "height": [
-    8,
-    10
+    10,
+    13
    ],
    "layer": "flyby",
-   "opacity": 0.45,
+   "opacity": 0.7,
    "path": "arc",
    "pictures": [
     {
      "aspect": 3.5,
-     "src": "assets/sleigh.svg",
-     "tint": {
-      "dark": [
-       "#e6ebff"
-      ],
-      "light": [
-       "#33405e"
-      ]
-     }
+     "src": "assets/sleigh.png"
     }
    ],
    "seconds": [
-    40,
-    60
+    30,
+    45
    ],
    "span": [
     7,
@@ -271,15 +264,7 @@
    "pictures": [
     {
      "aspect": 3.5,
-     "src": "assets/sleigh.svg",
-     "tint": {
-      "dark": [
-       "#e6ebff"
-      ],
-      "light": [
-       "#33405e"
-      ]
-     }
+     "src": "assets/sleigh.png"
     }
    ],
    "seconds": [
@@ -459,5 +444,5 @@
   }
  },
  "variety": "load",
- "version": "1.0.8"
+ "version": "1.0.9"
 }
