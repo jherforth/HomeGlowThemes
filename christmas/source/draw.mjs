@@ -7,8 +7,8 @@
 // The scene is 2400 x 480, drawn as a silhouette card: far hills with
 // Bethlehem and the Magi, the stable in the middle, shepherds and their flock
 // on the hills in front. HomeGlow shows it along the bottom of the screen,
-// covering the width and cropping the edges evenly. The stable stands at
-// x = 1540, about two-thirds of the way across a 16:9 or 16:10 screen, clear
+// at 36vmin tall. Portrait shows the central 1333 units (x = 533 to 1867).
+// The stable stands at x = 1590, about two-thirds of the way across a 16:9 or 16:10 screen, clear
 // of the dock at the bottom center; the shepherds come from the left.
 // Only the Holy Family is in color; everything else is a silhouette.
 
@@ -55,11 +55,11 @@ function palm(x, y, h, lean, color) {
 
 // ---------------------------------------------------------------- the land
 const W = 2400, H = 480;
-const SHIFT = 340; // the stable is drawn about x = 1200 and moved to 1540
+const SHIFT = 390; // the stable is drawn about x = 1200 and moved to 1590
 const bump = (x, c, w) => Math.exp(-(((x - c) / w) ** 2));
 const hazeY = (x) => 322 + 14 * Math.sin(x / 230 + 1) - 16 * bump(x, 1500, 500);
 const farY = (x) => 352 - 72 * bump(x, 430, 240) - 34 * bump(x, 2060, 380) + 8 * Math.sin(x / 170) + 4 * Math.sin(x / 61);
-const midY = (x) => 444 - 6 * bump(x, 1540, 380) - 30 * bump(x, 660, 230) - 24 * bump(x, 2060, 260) + 3 * Math.sin(x / 90);
+const midY = (x) => 444 - 6 * bump(x, 1590, 380) - 30 * bump(x, 660, 230) - 24 * bump(x, 2060, 260) + 3 * Math.sin(x / 90);
 const nearY = (x) => 458 - 46 * bump(x, 1010, 300) - 24 * bump(x, 380, 240) - 18 * bump(x, 2160, 260) + 2 * Math.sin(x / 40);
 const land = (fn, color) => {
   let d = `M0 ${H}`;
@@ -108,10 +108,10 @@ function stable(c) {
   }
   s += `<path d="${straw}" stroke="${c.straw}" stroke-width="1.5" opacity="0.8"/>`;
   // Halos, then Mary and Joseph.
-  s += `<circle cx="${1118 + MARY.head[0]}" cy="${floor + MARY.head[1]}" r="20" fill="none" stroke="${c.halo}" stroke-width="2.5" opacity="0.85"/>`;
-  s += `<circle cx="${1306 + JOSEPH.head[0]}" cy="${floor + JOSEPH.head[1]}" r="21" fill="none" stroke="${c.halo}" stroke-width="2.5" opacity="0.85"/>`;
-  s += paint(MARY, 1118, floor, { id: 'mary' });
-  s += paint(JOSEPH, 1306, floor, { id: 'joseph' });
+  s += `<circle cx="${1110 + MARY.head[0]}" cy="${floor + MARY.head[1]}" r="25" fill="none" stroke="${c.halo}" stroke-width="2.5" opacity="0.85"/>`;
+  s += `<circle cx="${1309 + JOSEPH.head[0]}" cy="${floor + JOSEPH.head[1]}" r="27" fill="none" stroke="${c.halo}" stroke-width="2.5" opacity="0.85"/>`;
+  s += paint(MARY, 1110, floor, { id: 'mary' });
+  s += paint(JOSEPH, 1309, floor, { id: 'joseph' });
   // The manger, its straw catching the light, and the child.
   s += `<path d="M1150 398 L1250 398 L1238 420 L1162 420 Z" fill="${c.figure}"/>`;
   s += `<path d="M1153 405H1247M1157 412H1243M1176 399V419M1224 399V419" stroke="${c.cutIn}" stroke-width="1.4" opacity="0.8"/>`;
@@ -126,7 +126,7 @@ function stable(c) {
   s += '<circle cx="1180" cy="388" r="14" fill="#ffe08a" opacity="0.55"/><circle cx="1180" cy="388" r="14" fill="none" stroke="#e8a92a" stroke-width="1.6"/>';
   s += '<path d="M1180 374.5V380M1166.5 388H1172M1193.5 388H1188" stroke="#c9821e" stroke-width="3" stroke-linecap="round"/>';
   s += '<path d="M1184 384 C1196 381 1216 382 1228 386 C1232 389 1230 396 1224 398 C1210 401 1194 400 1184 396 Z" fill="#fbf6ea" stroke="#d9ccb0" stroke-width="1"/>';
-  s += '<path d="M1196 383 C1194 388 1194 395 1196 399M1208 382.5 C1206 388 1206 395 1208 400M1219 384 C1217 389 1217 395 1219 399" stroke="#d6c7a6" stroke-width="1.3" fill="none"/>';
+  s += '<path d="M1190 383 Q1195 394 1212 399 M1217 384 Q1211 391 1204 396 M1225 386 Q1220 395 1212 399" stroke="#d6c7a6" stroke-width="1.3" fill="none"/>';
   s += '<circle cx="1180" cy="388" r="7.5" fill="#f2c8a0"/><path d="M1174 384 C1176 380 1184 380 1186 384" stroke="#8a5a30" stroke-width="1.6" fill="none"/>';
   s += '<path d="M1182.5 388.5h1.6M1177.5 388.5h1.6" stroke="#6a4024" stroke-width="1" stroke-linecap="round"/>';
   // Posts, beam, braces, the thatched roof and a lantern.
@@ -191,7 +191,7 @@ function scene(c) {
   [1980, 2050, 2122].forEach((x, i) => { s += figure(CAMEL, x, farY(x) + 3, { color: c.far, scale: 0.44 - i * 0.02 }); });
   s += land(midY, c.mid);
   s += palm(770, midY(770) + 6, 175, -0.14, c.mid) + palm(836, midY(836) + 6, 140, 0.1, c.mid);
-  s += palm(1846, midY(1846) + 6, 180, 0.12, c.mid) + palm(2250, midY(2250) + 6, 140, -0.14, c.mid);
+  s += palm(1890, midY(1890) + 6, 180, 0.12, c.mid) + palm(2250, midY(2250) + 6, 140, -0.14, c.mid);
   s += `<ellipse cx="${1200 + SHIFT}" cy="448" rx="360" ry="46" fill="url(#spill)"/>`;
   s += `<g transform="translate(${SHIFT} 0)">${stable(c)}</g>`;
   s += land(nearY, c.near);
@@ -202,8 +202,8 @@ function scene(c) {
   s += figure(BOY, 950, nearY(950) + 4, { ...out, flip: true });
   s += figure(KNEELER, 1050, nearY(1050) + 4, { ...out, flip: true });
   s += figure(SHEPHERD, 1160, nearY(1160) + 4, { ...out, flip: true });
-  for (const [x, sc, flip, graze] of [[770, 0.8, false, true], [820, 0.65, true, false], [1232, 0.9, false, true],
-    [1830, 1, true, false], [1900, 0.75, true, true], [1996, 1.05, false, true], [2080, 0.9, true, false], [2170, 1.1, true, true], [2246, 0.7, false, false]]) {
+  for (const [x, sc, flip, graze] of [[770, 0.8, false, true], [820, 0.65, true, false], [1260, 0.9, false, true],
+    [1860, 1, true, false], [1930, 0.75, true, true], [1996, 1.05, false, true], [2080, 0.9, true, false], [2170, 1.1, true, true], [2246, 0.7, false, false]]) {
     s += sheep(x, nearY(x) + 4, { ...out, scale: sc, flip, grazing: graze, random: rnd });
   }
   // A shepherd and sheep further off on the left.

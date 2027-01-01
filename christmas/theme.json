@@ -1,7 +1,7 @@
 {
   "manifestVersion": 6,
   "id": "christmas",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "author": "HomeGlow",
   "name": "Christmas",
   "description": "The first Christmas, as on an old silhouette card: Mary, Joseph and the infant Jesus in a lamplit stable, the Star of Bethlehem above, shepherds and their flock on the hills, the Magi far off and now and then an angel. Golden dusk by day, a holy night after dark.",
@@ -201,7 +201,7 @@
       "layer": "image",
       "src": { "light": "assets/scene-day.svg", "dark": "assets/scene-night.svg" },
       "anchor": "bottom",
-      "height": "40vh"
+      "height": "36vmin"
     }
   ],
   "confetti": {
